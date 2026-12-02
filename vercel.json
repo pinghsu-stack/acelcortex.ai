@@ -42,6 +42,11 @@
       "source": "/how-it-works",
       "destination": "/maintenance",
       "permanent": true
+    },
+    {
+      "source": "/blog/after-hours-maintenance-calls",
+      "destination": "/blog/ai-receptionist-property-management",
+      "permanent": true
     }
   ]
 }

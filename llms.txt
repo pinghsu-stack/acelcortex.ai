@@ -29,7 +29,7 @@
 - Live demo: https://try.acelcortex.ai/
 
 ## Blog
-- How Should a Property Manager Handle After-Hours Maintenance Calls? 3 Levels, From Voicemail to a 24/7 AI Line: https://www.acelcortex.ai/blog/after-hours-maintenance-calls
+- How to Set Up a 24/7 AI Receptionist for Property Management Maintenance Calls (Quo and ElevenLabs): https://www.acelcortex.ai/blog/ai-receptionist-property-management
 - Who Should a Property Management Company Hire First? The Hiring Order for the AI Era: https://www.acelcortex.ai/blog/property-management-first-hire
 - Is Property Management Recession-Proof? It Kept Me Afloat When I Lost Around $1 Million: https://www.acelcortex.ai/blog/property-management-recession
 - What Software Should a Property Management Company Use? My 800-Unit Tech Stack: https://www.acelcortex.ai/blog/property-management-tech-stack

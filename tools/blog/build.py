@@ -95,6 +95,18 @@ def md_to_html(md):
             alt = html.escape(m.group(1), quote=True)
             out.append(f'<figure><img src="{m.group(2)}" alt="{alt}" loading="lazy"><figcaption>{alt}</figcaption></figure>')
             continue
+        if line.startswith("|"):
+            flush()
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if all(re.fullmatch(r":?-{3,}:?", c) for c in cells):
+                continue
+            if out and out[-1].startswith("<table") and not out[-1].endswith("</table>"):
+                out[-1] += "<tr>" + "".join(f"<td>{inline(c)}</td>" for c in cells) + "</tr>"
+            else:
+                out.append('<table class="tbl"><tr>' + "".join(f"<th>{inline(c)}</th>" for c in cells) + "</tr>")
+            continue
+        if out and out[-1].startswith("<table") and not out[-1].endswith("</table>"):
+            out[-1] += "</table>"
         if line.startswith("### "):
             flush(); out.append(f"<h3>{inline(line[4:])}</h3>")
         elif line.startswith("## "):
@@ -113,6 +125,8 @@ def md_to_html(md):
             if lst: flush()
             para.append(line.strip())
     flush()
+    if out and out[-1].startswith("<table") and not out[-1].endswith("</table>"):
+        out[-1] += "</table>"
     return "\n    ".join(out)
 
 

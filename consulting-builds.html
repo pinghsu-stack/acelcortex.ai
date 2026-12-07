@@ -198,6 +198,28 @@
   :root[data-theme="dark"] .final .mono{color:#0A5E4D}
   footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem;line-height:1.6}
   .footrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+  /* Mobile sticky checkout bar — hidden by default, mobile only */
+  .mobile-checkout{display:none}
+  @media(max-width:819px){
+    .mobile-checkout{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--line-2);box-shadow:0 -6px 20px rgba(20,20,20,.08);padding:12px 16px calc(12px + env(safe-area-inset-bottom));flex-direction:column;gap:10px;box-sizing:border-box}
+    .mobile-checkout:not([hidden]){display:flex}
+    .mobile-checkout[hidden]{display:none!important}
+    body.has-mobile-checkout{padding-bottom:142px}
+    .mc-info{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+    .mc-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+    .mc-count{font-weight:700;font-size:1rem;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}
+    .mc-deposit{font-size:.86rem;line-height:1.35;color:var(--muted)}
+    .mc-total{font-weight:700;font-size:1.25rem;letter-spacing:-.03em;line-height:1;color:var(--ink);white-space:nowrap}
+    .mc-actions{display:flex;gap:10px;width:100%;box-sizing:border-box}
+    .mc-actions .btn{flex:1 1 0;min-height:44px;min-width:0;box-sizing:border-box;padding:11px 16px;white-space:normal;text-align:center}
+    /* Estimator mobile fixes */
+    .estimator{padding:20px}
+    .est-box{padding:16px;box-sizing:border-box}
+    .est-actions{box-sizing:border-box;width:100%;max-width:100%}
+    .est-actions .btn{width:100%;max-width:100%;box-sizing:border-box;min-height:44px;white-space:normal;line-height:1.35;padding:12px 16px}
+    .toggle-btn{min-height:44px}
+    .build .btn{min-height:44px}
+  }
 </style>
 </head>
 <body>
@@ -557,6 +579,20 @@
   </div>
 </footer>
 
+<div class="mobile-checkout" id="mobileCheckout" hidden aria-live="polite">
+  <div class="mc-info">
+    <div class="mc-text">
+      <span class="mc-count" id="mcCount">1 build</span>
+      <span class="mc-deposit" id="mcDeposit">50% due today $2,500</span>
+    </div>
+    <span class="mc-total" id="mcTotal">$5,000</span>
+  </div>
+  <div class="mc-actions">
+    <a class="btn btn-primary" id="mcPayBtn" href="https://buy.stripe.com/bJe4gz6bwdcPfUWfGgdAk09" target="_blank" rel="noopener">Pay deposit</a>
+    <a class="btn btn-ghost" href="https://calendly.com/ping-acelcortex/discovery-call" target="_blank" rel="noopener">Book a call</a>
+  </div>
+</div>
+
 <script>
 (function(){
   var root = document.documentElement;
@@ -592,6 +628,11 @@
   var depositEl = document.getElementById('estDeposit');
   var balanceEl = document.getElementById('estBalance');
   var balanceAmt = document.getElementById('estBalanceAmt');
+  var mcBar = document.getElementById('mobileCheckout');
+  var mcCount = document.getElementById('mcCount');
+  var mcTotal = document.getElementById('mcTotal');
+  var mcDeposit = document.getElementById('mcDeposit');
+  var mcPayBtn = document.getElementById('mcPayBtn');
   function fmt(n){ return '$' + n.toLocaleString('en-US'); }
   function render(){
     var selected = [];
@@ -611,6 +652,7 @@
       depositRow.hidden = true;
       balanceEl.hidden = true;
       bookBtn.textContent = 'Book a call to identify scope';
+      if(mcBar){ mcBar.hidden = true; document.body.classList.remove('has-mobile-checkout'); }
       return;
     }
     rowsEl.innerHTML = selected.map(function(s){ return '<div class="est-row"><span>'+s.name+'</span><span>'+fmt(s.price)+'</span></div>'; }).join('');
@@ -626,6 +668,14 @@
     payBtn.href = PAYMENT_LINKS[selected.length] || PAYMENT_LINKS[1];
     payBtn.textContent = 'Pay 50% deposit to start — ' + fmt(deposit);
     bookBtn.textContent = 'Book a call first';
+    if(mcBar){
+      mcCount.textContent = selected.length === 1 ? '1 build' : selected.length + ' builds';
+      mcTotal.textContent = fmt(total);
+      mcDeposit.textContent = '50% due today ' + fmt(deposit);
+      mcPayBtn.href = payBtn.href;
+      mcBar.hidden = false;
+      document.body.classList.add('has-mobile-checkout');
+    }
   }
   buttons.forEach(function(btn){
     btn.addEventListener('click', function(){

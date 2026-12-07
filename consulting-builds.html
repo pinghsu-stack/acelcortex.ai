@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Consulting builds — acel·cortex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F2EC; --paper-2:#EDE9E0; --ink:#141414; --ink-2:#3A3A36; --muted:#6B6B64;
+    --line:#D9D4C8; --line-2:#C9C3B4; --green:#10846C; --green-dark:#0B6B56; --green-soft:#E3EFEA;
+    --card:#FFFEFB; --radius:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#131311; --paper-2:#1C1C19; --ink:#F5F2EC; --ink-2:#D8D4C8; --muted:#9A978C;
+      --line:#2E2E2A; --line-2:#3A3A35; --green:#2DBE9A; --green-dark:#2DBE9A; --green-soft:#17302A;
+      --card:#1A1A17;
+    }
+  }
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button,[role="button"],summary{ min-height:2.25rem; }
+  .mono{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.09em;font-size:.68rem;font-weight:600}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  /* Nav */
+  header{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--paper) 92%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .wordmark{font-weight:700;font-size:1.35rem;letter-spacing:-.03em;text-decoration:none;line-height:1}
+  .wordmark i{color:var(--green);font-style:normal}
+  .navlinks{display:none;gap:26px;font-size:.92rem;font-weight:500}
+  .navlinks a{text-decoration:none;color:var(--ink-2)}
+  .navlinks a:hover{color:var(--green)}
+  @media(min-width:820px){.navlinks{display:flex}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 20px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--ink);cursor:pointer;font-family:inherit;line-height:1;white-space:nowrap}
+  .btn-primary{background:var(--ink);color:var(--paper)}
+  .btn-primary:hover{background:var(--green-dark);border-color:var(--green-dark);color:#fff}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--green);color:var(--green)}
+  .btn-green{background:var(--green);border-color:var(--green);color:#fff}
+  .btn-sm{padding:9px 16px;font-size:.88rem}
+  /* Hero */
+  .hero{padding:52px 0 36px;border-bottom:1px solid var(--line)}
+  @media(min-width:820px){.hero{padding:76px 0 52px}}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-2);border-radius:999px;padding:7px 12px;background:var(--card)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none}
+  h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:.98;letter-spacing:-.045em;font-weight:700;margin:22px 0 18px;max-width:820px}
+  h1 em{font-style:normal;color:var(--green)}
+  .lede{font-size:clamp(1.05rem,2vw,1.28rem);line-height:1.55;color:var(--ink-2);max-width:720px;margin:0}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .hero-meta{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:38px}
+  @media(min-width:820px){.hero-meta{grid-template-columns:repeat(4,1fr)}}
+  .meta-cell{background:var(--card);padding:18px}
+  .meta-cell b{display:block;font-size:1.45rem;letter-spacing:-.03em;line-height:1}
+  .meta-cell span{display:block;margin-top:7px;font-size:.86rem;line-height:1.4;color:var(--muted)}
+  /* Sections */
+  section{padding:56px 0}
+  .section-head{max-width:720px;margin-bottom:28px}
+  .section-head .mono{color:var(--green)}
+  h2{font-size:clamp(1.85rem,4vw,2.7rem);line-height:1.05;letter-spacing:-.035em;margin:10px 0 12px;font-weight:700}
+  h2+p{color:var(--ink-2);line-height:1.6;font-size:1.02rem;margin:0}
+  /* Builds grid */
+  .builds{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:720px){.builds{grid-template-columns:1fr 1fr}}
+  .build{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column}
+  .build-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .build-num{font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 9px}
+  .price{text-align:right;line-height:1}
+  .price b{font-size:2rem;letter-spacing:-.04em}
+  .price span{display:block;font-size:.78rem;color:var(--muted);margin-top:5px;font-weight:500}
+  .build h3{font-size:1.55rem;letter-spacing:-.03em;margin:18px 0 6px;line-height:1}
+  .build .sub{color:var(--ink-2);line-height:1.55;margin:0;font-size:.97rem}
+  .feat{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
+  .feat li{display:flex;gap:10px;padding:7px 0;font-size:.94rem;line-height:1.45;color:var(--ink-2)}
+  .feat li svg{flex:none;margin-top:2px}
+  .build-foot{margin-top:auto;padding-top:20px}
+  .bestfor{font-size:.84rem;color:var(--muted);line-height:1.45;margin:0 0 14px}
+  .toggle-btn{width:100%;background:transparent;border:1px solid var(--line-2);color:var(--ink)}
+  .toggle-btn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  /* Estimator */
+  .estimator{margin-top:16px;background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:24px;display:grid;gap:20px}
+  @media(min-width:820px){.estimator{grid-template-columns:1.3fr .7fr;align-items:center}}
+  .estimator .mono{color:#8FE3CD}
+  .estimator h3{margin:8px 0 8px;font-size:1.5rem;letter-spacing:-.02em;line-height:1.1}
+  .estimator p{margin:0;color:#CFCBC0;line-height:1.55;font-size:.95rem}
+  .est-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:18px}
+  .est-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:.92rem;border-bottom:1px solid rgba(255,255,255,.1)}
+  .est-row:last-of-type{border-bottom:0}
+  .est-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22)}
+  .est-total b{font-size:2rem;letter-spacing:-.03em}
+  .est-note{font-size:.8rem;color:#A9A69C;line-height:1.5;margin-top:10px}
+  /* How it works — horizontal timeline */
+  .tl-legend{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:flex-end;margin-bottom:20px}
+  .tl-legend span{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.09em;font-size:.66rem;font-weight:600;color:var(--ink-2)}
+  .tl-mark{width:9px;height:9px;border-radius:50%;flex:none}
+  .tl-mark.us{background:var(--green)}
+  .tl-mark.you{background:transparent;border:2px solid var(--ink-2);width:6px;height:6px}
+  .tl-strip{display:flex;align-items:center;gap:14px;color:var(--green);margin-bottom:26px}
+  .tl-strip .tl-dot-start{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+  .tl-strip .tl-rule{flex:1;height:1px;background:var(--green);opacity:.45;min-width:12px}
+  .tl-strip .mono{color:var(--green);text-align:center;line-height:1.5}
+  .tl-strip .tl-arrow{font-size:1.05rem;line-height:1;flex:none}
+  .tl-track{position:relative;height:16px;margin:0 3px}
+  .tl-track::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;transform:translateY(-50%);background:var(--ink);border-radius:999px}
+  .tl-node{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;background:var(--paper-2);border:3px solid var(--ink);transform:translate(-50%,-50%);z-index:1}
+  .tl-node.start{left:0;transform:translate(0,-50%);background:var(--ink)}
+  .tl-node.p2{left:33.333%}
+  .tl-node.p3{left:66.666%;border-color:var(--green)}
+  .tl-node.end{left:100%;transform:translate(-100%,-50%);background:var(--green);border-color:var(--green)}
+  .tl-labels{position:relative;height:20px;margin-top:10px}
+  .tl-label{position:absolute;top:0;transform:translateX(-50%);font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;font-size:.64rem;font-weight:600;color:var(--muted);white-space:nowrap}
+  .tl-label.start{left:0;transform:none}
+  .tl-label.p2{left:33.333%}
+  .tl-label.p3{left:66.666%;color:var(--green)}
+  .tl-label.end{left:100%;transform:translateX(-100%);color:var(--green)}
+  .tl-cols{display:grid;grid-template-columns:1fr;gap:34px;margin-top:30px}
+  @media(min-width:820px){.tl-cols{grid-template-columns:repeat(3,1fr);gap:28px}}
+  .tl-col .mono{color:var(--green)}
+  .tl-col h3{font-size:1.45rem;letter-spacing:-.025em;margin:10px 0 4px;line-height:1.1}
+  .tl-item{display:flex;gap:11px;margin-top:20px}
+  .tl-item .tl-mark{margin-top:6px}
+  .tl-item .tl-mark.you{margin-top:5px}
+  .tl-item b{display:block;font-size:.98rem;line-height:1.35}
+  .tl-item p{margin:4px 0 0;color:var(--muted);line-height:1.55;font-size:.92rem}
+  /* Two col lists */
+  .two-col{display:grid;gap:16px}
+  @media(min-width:820px){.two-col{grid-template-columns:1fr 1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .panel.warn{background:var(--green-soft);border-color:color-mix(in srgb, var(--green) 30%, var(--line))}
+  .panel h3{margin:0 0 6px;font-size:1.3rem;letter-spacing:-.02em}
+  .panel>p{color:var(--ink-2);line-height:1.55;font-size:.95rem;margin:0 0 14px}
+  .checklist{list-style:none;margin:0;padding:0}
+  .checklist li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:.94rem;line-height:1.5;color:var(--ink-2)}
+  .checklist li:first-child{border-top:0}
+  .checklist svg{flex:none;margin-top:3px}
+  /* Support strip */
+  .support{display:grid;gap:16px}
+  @media(min-width:820px){.support{grid-template-columns:repeat(3,1fr)}}
+  .support-card{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--paper-2)}
+  .support-card b{font-size:1.7rem;letter-spacing:-.03em;display:block;line-height:1}
+  .support-card h3{font-size:1.05rem;margin:10px 0 6px}
+  .support-card p{margin:0;color:var(--ink-2);line-height:1.55;font-size:.92rem}
+  /* Compare */
+  .compare{display:grid;gap:16px}
+  @media(min-width:820px){.compare{grid-template-columns:1fr 1fr}}
+  .compare-card{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--card)}
+  .compare-card.active{border:2px solid var(--green);padding:23px}
+  .compare-card h3{margin:10px 0 8px;font-size:1.35rem;letter-spacing:-.02em}
+  .compare-card p,.compare-card li{color:var(--ink-2);line-height:1.55;font-size:.94rem}
+  .compare-card ul{padding-left:18px;margin:12px 0 0}
+  .tag{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:5px 10px;font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+  .tag.ghost{background:transparent;color:var(--muted);border:1px solid var(--line-2)}
+  /* FAQ */
+  .faq{border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 4px;font-weight:600;font-size:1.02rem;min-height:44px}
+  summary::-webkit-details-marker{display:none}
+  summary span:last-child{color:var(--green);font-size:1.3rem;line-height:1}
+  details p{margin:0;padding:0 4px 20px;color:var(--ink-2);line-height:1.65;max-width:760px}
+  /* Final CTA */
+  .final{background:var(--ink);color:var(--paper);border-radius:16px;padding:32px 24px;text-align:left}
+  @media(min-width:820px){.final{padding:44px}}
+  .final h2{color:var(--paper);max-width:640px}
+  .final p{color:#CFCBC0;line-height:1.6;max-width:640px}
+  .final .btn{background:var(--paper);color:#141414;border-color:var(--paper)}
+  .final .btn:hover{background:var(--green);border-color:var(--green);color:#fff}
+  footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem;line-height:1.6}
+  .footrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="#top">acel<i>·</i>cortex</a>
+    <nav class="navlinks" aria-label="Page">
+      <a href="#builds">Builds</a><a href="#how">How it works</a><a href="#scope">Scope</a><a href="#support">Support</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://calendly.com/ping-acelcortex/30min" target="_blank" rel="noopener">Book a call</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <span class="eyebrow mono"><span class="dot"></span> Consulting builds &nbsp;·&nbsp; Offered after we speak</span>
+    <h1>We build it on your platform. <em>You own it.</em></h1>
+    <p class="lede">Hire our engineering team to build the maintenance, accounting, management, and leasing tools you need, inside the software you already use. No hiring overhead. No ongoing maintenance fee. No platform to migrate to. We only offer a build after we have spoken with you and identified the scope of work together, so this page is the reference for that conversation, not a public checkout.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#builds">See the builds, $5,000 each</a>
+      <a class="btn btn-ghost" href="#how">How it works</a>
+    </div>
+    <div class="hero-meta" aria-label="Key terms">
+      <div class="meta-cell"><b>$5,000</b><span>Per build, flat, for the complete build. Paid 50% to start, 50% before handover.</span></div>
+      <div class="meta-cell"><b>$0 / mo</b><span>No monthly fee after handover. You run it, you control it.</span></div>
+      <div class="meta-cell"><b>100% yours</b><span>You own the codebase, the accounts, and the data.</span></div>
+      <div class="meta-cell"><b>Worldwide</b><span>Built for property managers anywhere your platform runs, on Buildium, AppFolio, Rent Manager, and similar platforms.</span></div>
+    </div>
+  </div>
+
+  <!-- BUILDS -->
+  <section id="builds" style="padding-top:48px">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="mono">01 — Pick your builds</span>
+        <h2>Each build is $5,000. Pick only what you need.</h2>
+        <p>Every build is a complete, working system, not advice, not a prototype. We design it, build it on your platform, test it against agreed scenarios, train your team, and hand it over with a written runbook. A few of our clients already run this setup. You choose which builds you need. Inside a build, the system comes as one complete package, at one price.</p>
+      </div>
+
+      <div class="builds" id="buildGrid">
+        <!-- Maintenance -->
+        <article class="build" data-name="Maintenance app" data-price="5000">
+          <div class="build-top"><span class="build-num">BUILD 01</span><div class="price"><b>$5,000</b><span>USD · per build</span></div></div>
+          <h3>Maintenance app</h3>
+          <p class="sub">A 24/7 tenant line that troubleshoots first, dispatches only when needed, and documents everything.</p>
+          <ul class="feat">
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>24/7 maintenance line by phone and text</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Issue triage and guided troubleshooting</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Emergency rules and escalation</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Vendor dispatch and visit booking</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Work orders created in your system</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Photos, notes, and status updates logged</li>
+          </ul>
+          <div class="build-foot"><p class="bestfor">Best for: after-hours calls landing on personal phones and maintenance knowledge stuck in one person's head.</p><button class="btn toggle-btn" type="button" aria-pressed="false" data-toggle>Add maintenance — $5,000</button></div>
+        </article>
+        <!-- Accounting -->
+        <article class="build" data-name="Accounting app" data-price="5000">
+          <div class="build-top"><span class="build-num">BUILD 02</span><div class="price"><b>$5,000</b><span>USD · per build</span></div></div>
+          <h3>Accounting app</h3>
+          <p class="sub">Invoice and AP processing that reads, codes, and queues bills for approval — without manual data entry.</p>
+          <ul class="feat">
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Invoice intake and AP processing</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Invoices read, coded, and matched to work orders</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Markup and tax applied by your rules</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Duplicates and errors flagged before posting</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Billing review queue for PM approval</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Owner charges from a receipt photo, rent payment queue</li>
+          </ul>
+          <div class="build-foot"><p class="bestfor">Best for: AP backlogs, month-end cleanup, and owners questioning charges.</p><button class="btn toggle-btn" type="button" aria-pressed="false" data-toggle>Add accounting — $5,000</button></div>
+        </article>
+        <!-- Management -->
+        <article class="build" data-name="Management app" data-price="5000">
+          <div class="build-top"><span class="build-num">BUILD 03</span><div class="price"><b>$5,000</b><span>USD · per build</span></div></div>
+          <h3>Management app</h3>
+          <p class="sub">The everyday admin work — notices, utility splits, letters, and tasks — handled from one command list.</p>
+          <ul class="feat">
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rent increase notices, single and bulk</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Non-payment and pay-or-vacate notices, single and bulk</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Notice of entry drafts</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Utility split — divide a bill across units, by your rules</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Welcome letters, resident tasks, and owner updates</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Email drafts for PM approval, calendar scheduling</li>
+          </ul>
+          <div class="build-foot"><p class="bestfor">Best for: repetitive notices, utility split billing, and admin work that eats PM hours every week. Notice forms vary by country and region, we build to yours.</p><button class="btn toggle-btn" type="button" aria-pressed="false" data-toggle>Add management — $5,000</button></div>
+        </article>
+        <!-- Leasing -->
+        <article class="build" data-name="Leasing app" data-price="5000">
+          <div class="build-top"><span class="build-num">BUILD 04</span><div class="price"><b>$5,000</b><span>USD · per build</span></div></div>
+          <h3>Leasing app</h3>
+          <p class="sub">A leasing line that answers, qualifies, and books tours while your team focuses on closing.</p>
+          <ul class="feat">
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Leasing line by phone and text, 24/7</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Prospect qualification against your criteria</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tour booking, confirmations, and reminders</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Follow-up for stalled leads</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Application intake and review workflow</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Move-in handoff into your PMS</li>
+          </ul>
+          <div class="build-foot"><p class="bestfor">Best for: lease-ups, vacant units sitting too long, and teams losing after-hours inquiries.</p><button class="btn toggle-btn" type="button" aria-pressed="false" data-toggle>Add leasing — $5,000</button></div>
+        </article>
+      </div>
+
+      <!-- Sold whole -->
+      <div class="panel warn" style="margin-top:16px">
+        <span class="mono" style="color:var(--green)">One build, one price</span>
+        <h3 style="margin-top:8px">Builds are sold whole. Features are not sold separately.</h3>
+        <p>The feature list on each card describes one complete system. It is not a menu to pick from, and it is not priced line by line.</p>
+        <ul class="checklist">
+          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>The $5,000 price covers the build as a whole: design, setup, testing, training, and handover</li>
+          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>If you do not need a feature inside a build, we simply do not turn it on. The price does not change</li>
+          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>We do not offer partial builds, feature removals for a discount, or per feature pricing</li>
+          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>Want something different from the standard build? That is a custom scope, identified and quoted in writing before work starts</li>
+        </ul>
+        <p style="margin-top:14px;font-weight:600;color:var(--ink)">This keeps it simple for both sides: pick your builds, we identify the scope together, the price is the price.</p>
+      </div>
+
+      <!-- Estimator -->
+      <div class="estimator" aria-live="polite">
+        <div>
+          <span class="mono">Your estimate</span>
+          <h3 id="estHeadline">Select builds above to see your total.</h3>
+          <p>List price is $5,000 per complete build, whether you use every feature in it or not. Nothing is confirmed or charged from this page. On a call we identify the scope of work first, confirm in writing what fits a standard build, and quote anything custom before you pay anything. If multiple builds share the same property, platform, and setup work, we will tell you on that call where the shared work changes the quote.</p>
+        </div>
+        <div class="est-box">
+          <div id="estRows"><div class="est-row"><span style="color:#A9A69C">No builds selected yet</span><span>—</span></div></div>
+          <div class="est-total"><span class="mono" style="color:#CFCBC0">Total · one-time</span><b id="estTotal">$0</b></div>
+          <p class="est-note">Plus your own third-party costs (software, phone numbers, API usage), paid directly on your accounts. Custom features are quoted separately, see scope below. Removing a feature from a build does not reduce the total.</p>
+          <a class="btn btn-green" style="width:100%;margin-top:14px" href="https://calendly.com/ping-acelcortex/30min" target="_blank" rel="noopener">Book a call to identify scope</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" style="background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="mono">02 — How it works</span>
+        <h2>Three phases. You sign off each one.</h2>
+        <p>We build it with you, then you run it. No build starts until the scope is agreed in writing.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-legend" aria-hidden="true">
+          <span><span class="tl-mark us"></span> acel·cortex</span>
+          <span><span class="tl-mark you"></span> You</span>
+        </div>
+        <div class="tl-strip" aria-hidden="true">
+          <span class="tl-dot-start"></span>
+          <span class="tl-rule"></span>
+          <span class="mono">Build &amp; handover — you sign off each phase before we move on</span>
+          <span class="tl-rule"></span>
+          <span class="tl-arrow">→</span>
+        </div>
+        <div class="tl-track" aria-hidden="true">
+          <span class="tl-node start"></span>
+          <span class="tl-node p2"></span>
+          <span class="tl-node p3"></span>
+          <span class="tl-node end"></span>
+        </div>
+        <div class="tl-labels" aria-hidden="true">
+          <span class="tl-label start">Phase 1</span>
+          <span class="tl-label p2">Phase 2</span>
+          <span class="tl-label p3">Phase 3</span>
+          <span class="tl-label end">Handed over</span>
+        </div>
+        <div class="tl-cols">
+          <div class="tl-col">
+            <span class="mono">Phase 1</span>
+            <h3>Discover &amp; blueprint</h3>
+            <div class="tl-item">
+              <span class="tl-mark us" aria-hidden="true"></span>
+              <div><b>Platform &amp; accounts audit</b><p>We audit your platform, accounts, and how the work runs today.</p></div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-mark us" aria-hidden="true"></span>
+              <div><b>Flows designed</b><p>We map the flows for the builds you picked, on your stack.</p></div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-mark you" aria-hidden="true"></span>
+              <div><b>Scope &amp; test list signed off</b><p>You approve what is in, what is out, and the test scenarios. The price locks here, in writing.</p></div>
+            </div>
+          </div>
+          <div class="tl-col">
+            <span class="mono">Phase 2</span>
+            <h3>Build &amp; test</h3>
+            <div class="tl-item">
+              <span class="tl-mark us" aria-hidden="true"></span>
+              <div><b>Built on your accounts</b><p>We build it on your platform, inside your own accounts.</p></div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-mark us" aria-hidden="true"></span>
+              <div><b>Tested against the agreed list</b><p>Every scenario from Phase 1, run live before you see it as done.</p></div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-mark you" aria-hidden="true"></span>
+              <div><b>You review &amp; revise</b><p>2 revision rounds included. You sign the phase off before we move on.</p></div>
+            </div>
+          </div>
+          <div class="tl-col">
+            <span class="mono">Phase 3</span>
+            <h3>Train &amp; hand over</h3>
+            <div class="tl-item">
+              <span class="tl-mark us" aria-hidden="true"></span>
+              <div><b>Live team training</b><p>We train your team on the finished system.</p></div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-mark us" aria-hidden="true"></span>
+              <div><b>Written runbook</b><p>How it works, where the settings live, and what to do when something changes.</p></div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-mark us" aria-hidden="true"></span>
+              <div><b>Codebase &amp; access transferred</b><p>Everything is handed over. You own it and run it.</p></div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-mark you" aria-hidden="true"></span>
+              <div><b>You sign off</b><p>We run the test scenarios together on a live call, then it is fully yours.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCOPE -->
+  <section id="scope">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="mono">03 — Scope</span>
+        <h2>What $5,000 covers, and what it does not.</h2>
+        <p>A standard build is defined so the price can stay flat. The scope of work for your project is identified with you on a call and confirmed in writing before the price is locked. Anything outside it is quoted before work starts, never added to your bill after the fact.</p>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <h3>Standard build includes</h3>
+          <p>Per build, for one property or portfolio on one platform.</p>
+          <ul class="checklist">
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>Up to 50 units, up to 2 phone numbers</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>Standard flows listed on the build card, as one complete build</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>A written scope of work for your project, identified and agreed before work starts</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>Standard integrations with your existing PMS</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>For Management: one utility split method, standard notice templates for your local rules</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>Testing, training, runbook, and support agent setup</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>2 hours of post-handover tweaks, valid 30 days</li>
+          </ul>
+        </div>
+        <div class="panel warn">
+          <h3>Quoted separately — this can add up</h3>
+          <p>Custom work is real engineering time. Larger scopes are priced per build, per property, before we start.</p>
+          <ul class="checklist">
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>Partial builds are not offered: a build is the complete system, or it is scoped as custom work</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>Additional properties, portfolios, or units beyond the standard build</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>Custom integrations, non-standard utility split rules, or data migration</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>Extra languages, extra lines, or new features of any kind</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>Changes to a phase after it has been signed off</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>Third-party software, telephony, and API costs — paid by you, directly</li>
+          </ul>
+          <p style="margin-top:14px;font-weight:600;color:var(--ink)">Rule: written quote, your written approval, then work starts. No approval, no work, no surprise bill.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORT -->
+  <section id="support" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="mono">04 — After handover</span>
+        <h2>No monthly fee. Help when you actually need it.</h2>
+        <p>Most day-to-day questions are answered free by your support agent. When you need a person to change or fix something, you pay for that time only, charged to your card on file.</p>
+      </div>
+      <div class="support">
+        <div class="support-card"><b>Free</b><h3>Client support agent</h3><p>An agent built from your runbook and setup that answers basic questions — how a flow works, where a setting lives. It answers questions, it does not make changes.</p></div>
+        <div class="support-card"><b>$175<span style="font-size:1rem;color:var(--muted)"> / hr</span></b><h3>Consulting time</h3><p>Changes, fixes, and new work after handover. Billed in 30-minute intervals, 30-minute minimum. You approve the work before it starts, and it is charged to your card on file. No per-fix invoices to chase.</p></div>
+        <div class="support-card"><b>14 days</b><h3>Launch fix window</h3><p>If something fails an agreed test scenario in the first 14 days after launch, we fix it at no charge. Anything outside the test list is a new request.</p></div>
+      </div>
+
+      <div style="height:16px"></div>
+
+      <div class="section-head" style="margin-bottom:16px">
+        <span class="mono">How consulting time is paid</span>
+        <h3 style="font-size:1.35rem;letter-spacing:-.02em;margin:8px 0 6px">Consulting time is charged to your card on file.</h3>
+        <p style="color:var(--ink-2);line-height:1.6;margin:0">The rule is simple: we give you an estimate, you approve it in writing, then work starts. Nothing is charged without that approval.</p>
+      </div>
+      <div class="panel">
+        <h3>Card on file</h3>
+        <p>For fixes and changes after handover. You only pay when you need a person to do work.</p>
+        <ul class="checklist">
+          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>You keep a card on file and sign a written authorization for us to charge approved consulting time to it</li>
+          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>Consulting time is $175/hr, billed in 30-minute intervals to your card on file</li>
+          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>We give you an estimate first and charge only after you approve it in writing</li>
+          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>Receipt sent after every charge, with the time logged</li>
+          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>No approval, no charge</li>
+        </ul>
+      </div>
+
+      <div style="height:16px"></div>
+
+      <div class="compare">
+        <div class="compare-card active"><span class="tag">This page</span><h3>Build on your platform</h3><p><strong style="color:var(--ink)">$5,000 per build, one-time.</strong> You own it and run it yourself.</p><ul><li>Runs on your platform and your accounts</li><li>You own the codebase, full control</li><li>No monthly fee, hourly help at $175/hr charged to your card on file</li><li>Best if you want to keep your stack</li></ul></div>
+        <div class="compare-card"><span class="tag ghost">Alternative</span><h3>Run it on acel·cortex</h3><p><strong style="color:var(--ink)">Implementation plus a monthly service fee.</strong> We run it for you.</p><ul><li>Runs on our software, maintained by us</li><li>Updates and monitoring included</li><li>Monthly service fee applies</li><li>Best if you do not want to run anything</li></ul><p style="margin-top:14px">That path is always open later if running it yourself stops making sense.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head"><span class="mono">05 — Questions</span><h2>Good to know before we start.</h2></div>
+      <div class="faq">
+        <details><summary><span>Can I buy a build directly from this page</span><span>+</span></summary><p>No, and that is deliberate. We offer builds to operators we have spoken with, because the right build depends on your platform, your portfolio, and your workflow. Book a call first. On that call we identify the scope of work together, confirm it in writing, and only then does a build start. If we have already spoken, this page is your reference for the terms we discussed.</p></details>
+        <details><summary><span>Can I remove features from a build to lower the price</span><span>+</span></summary><p>No. Each build is one complete system at one flat price, and the features inside it are not priced separately. The price covers the design, setup, testing, training, and handover of the whole system, not a list of parts. If a feature does not apply to you, we leave it turned off and the price stays $5,000. If what you need is genuinely different from the standard build, we scope it as custom work and quote it in writing instead.</p></details>
+        <details><summary><span>Is $5,000 the final price for my project</span><span>+</span></summary><p>It is the price for a standard build as defined above. If your scope needs custom integrations, extra properties, or features outside the build card, we quote that separately in writing before any work starts. Custom builds can cost more — that is stated here so there are no surprises later.</p></details>
+        <details><summary><span>How do payments work</span><span>+</span></summary><p>For a build: 50% to start, 50% before the handover call. Each phase is signed off as we go, feedback within 5 business days, and a signed-off phase can only be changed as a paid change order. Prices are in USD.</p></details>
+        <details><summary><span>How do I pay for consulting time after handover</span><span>+</span></summary><p>You keep a card on file and sign a written authorization before handover. Consulting time is $175/hr, billed in 30-minute intervals to that card, only for work you approve. We estimate the work and get your written approval first, then charge the card. You get a receipt with the time logged after every charge. No approval, no charge.</p></details>
+        <details><summary><span>What counts as a revision</span><span>+</span></summary><p>Tweaks to the agreed flows — wording, questions, triage rules, notice templates — up to 2 rounds per phase. A new feature, a new property, or a new integration is not a revision. Extra ideas go on a phase 2 list and are priced at handover.</p></details>
+        <details><summary><span>How is handover accepted</span><span>+</span></summary><p>On a live call we run the agreed test scenarios together. You then have 5 business days to report anything on that list that fails. If we hear nothing, the build is accepted. Requests outside the test list are handled as change orders.</p></details>
+        <details><summary><span>Which platforms do you build on</span><span>+</span></summary><p>Your existing stack. Most clients run Buildium, AppFolio, Rent Manager, or a similar PMS, plus their own phone and messaging accounts. If a platform blocks full automation for a feature, we deliver the working design and the closest supported workflow, scoped and agreed in phase 1, not discovered at handover.</p></details>
+        <details><summary><span>Are you limited to the US and Canada</span><span>+</span></summary><p>No. We are not limited by country. If you run Buildium, AppFolio, Rent Manager, or a similar platform, we can build on it wherever you operate, including Europe. The build itself is platform based, so location only matters for local details like notice templates, languages, and phone numbers, which we configure to your market in phase 1.</p></details>
+        <details><summary><span>Do local notice rules matter</span><span>+</span></summary><p>Yes. Rent increase, non-payment, and entry notice requirements vary by country, state or province, and sometimes by city. The Management build uses your templates and your rules for your jurisdiction. We build the workflow, you confirm the legal content with your own counsel.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="final">
+        <span class="mono" style="color:#8FE3CD">Next step</span>
+        <h2>It starts with a conversation, not a checkout.</h2>
+        <p>If we have already spoken, you know which builds we discussed, and this page has the terms. If we have not, book a call and bring your platform, your unit count, and the work you want off your team's plate. We will identify the scope of work together, confirm what fits a standard build, quote anything custom in writing, and give you a timeline before you pay anything.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px">
+          <a class="btn" href="https://calendly.com/ping-acelcortex/30min" target="_blank" rel="noopener">Book a call</a>
+          <a class="btn" style="background:transparent;color:var(--paper);border-color:rgba(255,255,255,.35)" href="#builds">Back to the builds</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footrow">
+    <span><strong style="color:var(--ink)">acel·cortex</strong> — Consulting builds. Done for you, on your platform.</span>
+    <span>All prices USD. Third-party software, phone, and API costs are paid by the client directly.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-toggle]'));
+  var rowsEl = document.getElementById('estRows');
+  var totalEl = document.getElementById('estTotal');
+  var headline = document.getElementById('estHeadline');
+  function fmt(n){ return '$' + n.toLocaleString('en-US'); }
+  function render(){
+    var selected = [];
+    buttons.forEach(function(btn){
+      var card = btn.closest('.build');
+      var name = card.getAttribute('data-name');
+      var price = parseInt(card.getAttribute('data-price'),10);
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.textContent = on ? ('✓ Added — ' + name.replace(' app','')) : ('Add ' + name.replace(' app','').toLowerCase() + ' — $5,000');
+      if(on) selected.push({name:name, price:price});
+    });
+    if(!selected.length){
+      rowsEl.innerHTML = '<div class="est-row"><span style="color:#A9A69C">No builds selected yet</span><span>—</span></div>';
+      totalEl.textContent = '$0';
+      headline.textContent = 'Select builds above to see your total.';
+      return;
+    }
+    rowsEl.innerHTML = selected.map(function(s){ return '<div class="est-row"><span>'+s.name+'</span><span>'+fmt(s.price)+'</span></div>'; }).join('');
+    var total = selected.reduce(function(a,s){return a+s.price;},0);
+    totalEl.textContent = fmt(total);
+    headline.textContent = selected.length === 1 ? 'One build selected.' : selected.length + ' builds selected.';
+  }
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

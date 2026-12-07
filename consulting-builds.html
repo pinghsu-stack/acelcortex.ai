@@ -13,15 +13,21 @@
   :root{
     --paper:#F5F2EC; --paper-2:#EDE9E0; --ink:#141414; --ink-2:#3A3A36; --muted:#6B6B64;
     --line:#D9D4C8; --line-2:#C9C3B4; --green:#10846C; --green-dark:#0B6B56; --green-soft:#E3EFEA;
-    --card:#FFFEFB; --radius:12px;
+    --card:#FFFEFB; --radius:12px; --panel-2:#CFCBC0;
   }
   @media (prefers-color-scheme: dark){
-    :root{
+    :root:not([data-theme]){
       --paper:#131311; --paper-2:#1C1C19; --ink:#F5F2EC; --ink-2:#D8D4C8; --muted:#9A978C;
       --line:#2E2E2A; --line-2:#3A3A35; --green:#2DBE9A; --green-dark:#2DBE9A; --green-soft:#17302A;
-      --card:#1A1A17;
+      --card:#1A1A17; --panel-2:#3A3A36;
     }
   }
+  :root[data-theme="dark"]{
+    --paper:#131311; --paper-2:#1C1C19; --ink:#F5F2EC; --ink-2:#D8D4C8; --muted:#9A978C;
+    --line:#2E2E2A; --line-2:#3A3A35; --green:#2DBE9A; --green-dark:#2DBE9A; --green-soft:#17302A;
+    --card:#1A1A17; --panel-2:#3A3A36; color-scheme:dark;
+  }
+  :root[data-theme="light"]{ color-scheme:light; }
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--paper);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   a{color:inherit}
@@ -44,6 +50,17 @@
   .btn-ghost:hover{border-color:var(--green);color:var(--green)}
   .btn-green{background:var(--green);border-color:var(--green);color:#fff}
   .btn-sm{padding:9px 16px;font-size:.88rem}
+  .nav-actions{display:flex;align-items:center;gap:10px}
+  .theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;min-height:38px;border-radius:50%;border:1px solid var(--line-2);background:var(--card);color:var(--ink);cursor:pointer;padding:0}
+  .theme-toggle:hover{border-color:var(--green);color:var(--green)}
+  .theme-toggle svg{display:block}
+  .theme-toggle .icon-sun{display:none}
+  :root[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+  :root[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme]) .theme-toggle .icon-sun{display:block}
+    :root:not([data-theme]) .theme-toggle .icon-moon{display:none}
+  }
   /* Hero */
   .hero{padding:52px 0 36px;border-bottom:1px solid var(--line)}
   @media(min-width:820px){.hero{padding:76px 0 52px}}
@@ -61,7 +78,7 @@
   /* Sections */
   section{padding:56px 0}
   .section-head{max-width:720px;margin-bottom:28px}
-  .section-head .mono{color:var(--green)}
+  .section-head .mono{color:#0A5E4D}
   h2{font-size:clamp(1.85rem,4vw,2.7rem);line-height:1.05;letter-spacing:-.035em;margin:10px 0 12px;font-weight:700}
   h2+p{color:var(--ink-2);line-height:1.6;font-size:1.02rem;margin:0}
   /* Builds grid */
@@ -80,20 +97,25 @@
   .feat li svg{flex:none;margin-top:2px}
   .build-foot{margin-top:auto;padding-top:20px}
   .bestfor{font-size:.84rem;color:var(--muted);line-height:1.45;margin:0 0 14px}
-  .toggle-btn{width:100%;background:transparent;border:1px solid var(--line-2);color:var(--ink)}
+  .toggle-btn{width:100%;background:transparent;border:1px solid var(--ink);color:var(--ink)}
   .toggle-btn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
   /* Estimator */
-  .estimator{margin-top:16px;background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:24px;display:grid;gap:20px}
+  .estimator{margin-top:16px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;gap:20px}
   @media(min-width:820px){.estimator{grid-template-columns:1.3fr .7fr;align-items:center}}
-  .estimator .mono{color:#8FE3CD}
-  .estimator h3{margin:8px 0 8px;font-size:1.5rem;letter-spacing:-.02em;line-height:1.1}
-  .estimator p{margin:0;color:#CFCBC0;line-height:1.55;font-size:.95rem}
-  .est-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:18px}
-  .est-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:.92rem;border-bottom:1px solid rgba(255,255,255,.1)}
+  .estimator .mono{color:#0A5E4D}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .estimator .mono{color:#8FE3CD} }
+  :root[data-theme="dark"] .estimator .mono{color:#8FE3CD}
+  .estimator h3{margin:8px 0 8px;font-size:1.5rem;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
+  .estimator p{margin:0;color:var(--muted);line-height:1.55;font-size:.95rem}
+  .est-box{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .est-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:.92rem;color:var(--ink);border-bottom:1px solid var(--line)}
   .est-row:last-of-type{border-bottom:0}
-  .est-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22)}
-  .est-total b{font-size:2rem;letter-spacing:-.03em}
-  .est-note{font-size:.8rem;color:#A9A69C;line-height:1.5;margin-top:10px}
+  .est-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:14px;border-top:1px solid var(--line-2)}
+  .est-total .mono{color:var(--muted)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .estimator .est-total .mono{color:var(--muted)} }
+  :root[data-theme="dark"] .estimator .est-total .mono{color:var(--muted)}
+  .est-total b{font-size:2rem;letter-spacing:-.03em;color:var(--ink)}
+  .est-note{font-size:.8rem;color:var(--muted);line-height:1.5;margin-top:10px}
   /* How it works — horizontal timeline */
   .tl-legend{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:flex-end;margin-bottom:20px}
   .tl-legend span{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.09em;font-size:.66rem;font-weight:600;color:var(--ink-2)}
@@ -103,7 +125,7 @@
   .tl-strip{display:flex;align-items:center;gap:14px;color:var(--green);margin-bottom:26px}
   .tl-strip .tl-dot-start{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
   .tl-strip .tl-rule{flex:1;height:1px;background:var(--green);opacity:.45;min-width:12px}
-  .tl-strip .mono{color:var(--green);text-align:center;line-height:1.5}
+  .tl-strip .mono{color:#0A5E4D;text-align:center;line-height:1.5}
   .tl-strip .tl-arrow{font-size:1.05rem;line-height:1;flex:none}
   .tl-track{position:relative;height:16px;margin:0 3px}
   .tl-track::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;transform:translateY(-50%);background:var(--ink);border-radius:999px}
@@ -116,11 +138,11 @@
   .tl-label{position:absolute;top:0;transform:translateX(-50%);font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;font-size:.64rem;font-weight:600;color:var(--muted);white-space:nowrap}
   .tl-label.start{left:0;transform:none}
   .tl-label.p2{left:33.333%}
-  .tl-label.p3{left:66.666%;color:var(--green)}
-  .tl-label.end{left:100%;transform:translateX(-100%);color:var(--green)}
+  .tl-label.p3{left:66.666%;color:#0A5E4D}
+  .tl-label.end{left:100%;transform:translateX(-100%);color:#0A5E4D}
   .tl-cols{display:grid;grid-template-columns:1fr;gap:34px;margin-top:30px}
   @media(min-width:820px){.tl-cols{grid-template-columns:repeat(3,1fr);gap:28px}}
-  .tl-col .mono{color:var(--green)}
+  .tl-col .mono{color:#0A5E4D}
   .tl-col h3{font-size:1.45rem;letter-spacing:-.025em;margin:10px 0 4px;line-height:1.1}
   .tl-item{display:flex;gap:11px;margin-top:20px}
   .tl-item .tl-mark{margin-top:6px}
@@ -165,10 +187,21 @@
   /* Final CTA */
   .final{background:var(--ink);color:var(--paper);border-radius:16px;padding:32px 24px;text-align:left}
   @media(min-width:820px){.final{padding:44px}}
+  .final .mono{color:#8FE3CD}
   .final h2{color:var(--paper);max-width:640px}
-  .final p{color:#CFCBC0;line-height:1.6;max-width:640px}
-  .final .btn{background:var(--paper);color:#141414;border-color:var(--paper)}
+  .final p{color:var(--panel-2);line-height:1.6;max-width:640px}
+  .final .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
   .final .btn:hover{background:var(--green);border-color:var(--green);color:#fff}
+  .final .btn.alt{background:transparent;color:var(--paper);border-color:color-mix(in srgb, var(--paper) 45%, transparent)}
+  .final .btn.alt:hover{border-color:var(--paper);color:var(--paper)}
+  .panel.warn .mono{color:#0A5E4D}
+  /* Mono labels: Green Deep in light mode, soft green in dark mode (the final CTA panel flips, so its label flips the other way) */
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) :is(.section-head .mono,.tl-strip .mono,.tl-col .mono,.tl-label.p3,.tl-label.end,.panel.warn .mono){color:#8FE3CD}
+    :root:not([data-theme="light"]) .final .mono{color:#0A5E4D}
+  }
+  :root[data-theme="dark"] :is(.section-head .mono,.tl-strip .mono,.tl-col .mono,.tl-label.p3,.tl-label.end,.panel.warn .mono){color:#8FE3CD}
+  :root[data-theme="dark"] .final .mono{color:#0A5E4D}
   footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem;line-height:1.6}
   .footrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 </style>
@@ -181,7 +214,13 @@
     <nav class="navlinks" aria-label="Page">
       <a href="#builds">Builds</a><a href="#how">How it works</a><a href="#scope">Scope</a><a href="#support">Support</a><a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="https://calendly.com/ping-acelcortex/30min" target="_blank" rel="noopener">Book a call</a>
+    <div class="nav-actions">
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Switch between light and dark mode" aria-pressed="false">
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4 6.8 6.8 0 0 0 20 13.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm" href="https://calendly.com/ping-acelcortex/30min" target="_blank" rel="noopener">Book a call</a>
+    </div>
   </div>
 </header>
 
@@ -277,7 +316,7 @@
 
       <!-- Sold whole -->
       <div class="panel warn" style="margin-top:16px">
-        <span class="mono" style="color:var(--green)">One build, one price</span>
+        <span class="mono">One build, one price</span>
         <h3 style="margin-top:8px">Builds are sold whole. Features are not sold separately.</h3>
         <p>The feature list on each card describes one complete system. It is not a menu to pick from, and it is not priced line by line.</p>
         <ul class="checklist">
@@ -297,8 +336,8 @@
           <p>List price is $5,000 per complete build, whether you use every feature in it or not. Nothing is confirmed or charged from this page. On a call we identify the scope of work first, confirm in writing what fits a standard build, and quote anything custom before you pay anything. If multiple builds share the same property, platform, and setup work, we will tell you on that call where the shared work changes the quote.</p>
         </div>
         <div class="est-box">
-          <div id="estRows"><div class="est-row"><span style="color:#A9A69C">No builds selected yet</span><span>—</span></div></div>
-          <div class="est-total"><span class="mono" style="color:#CFCBC0">Total · one-time</span><b id="estTotal">$0</b></div>
+          <div id="estRows"><div class="est-row"><span style="color:var(--muted)">No builds selected yet</span><span>—</span></div></div>
+          <div class="est-total"><span class="mono">Total · one-time</span><b id="estTotal">$0</b></div>
           <p class="est-note">Plus your own third-party costs (software, phone numbers, API usage), paid directly on your accounts. Custom features are quoted separately, see scope below. Removing a feature from a build does not reduce the total.</p>
           <a class="btn btn-green" style="width:100%;margin-top:14px" href="https://calendly.com/ping-acelcortex/30min" target="_blank" rel="noopener">Book a call to identify scope</a>
         </div>
@@ -500,12 +539,12 @@
   <section style="padding-top:0">
     <div class="wrap">
       <div class="final">
-        <span class="mono" style="color:#8FE3CD">Next step</span>
+        <span class="mono">Next step</span>
         <h2>It starts with a conversation, not a checkout.</h2>
         <p>If we have already spoken, you know which builds we discussed, and this page has the terms. If we have not, book a call and bring your platform, your unit count, and the work you want off your team's plate. We will identify the scope of work together, confirm what fits a standard build, quote anything custom in writing, and give you a timeline before you pay anything.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px">
           <a class="btn" href="https://calendly.com/ping-acelcortex/30min" target="_blank" rel="noopener">Book a call</a>
-          <a class="btn" style="background:transparent;color:var(--paper);border-color:rgba(255,255,255,.35)" href="#builds">Back to the builds</a>
+          <a class="btn alt" href="#builds">Back to the builds</a>
         </div>
       </div>
     </div>
@@ -519,6 +558,29 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  function systemDark(){ return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; }
+  function effectiveDark(){
+    var t = root.getAttribute('data-theme');
+    if(t === 'dark') return true;
+    if(t === 'light') return false;
+    return systemDark();
+  }
+  function syncToggle(){ toggle.setAttribute('aria-pressed', effectiveDark() ? 'true' : 'false'); }
+  toggle.addEventListener('click', function(){
+    root.setAttribute('data-theme', effectiveDark() ? 'light' : 'dark');
+    syncToggle();
+  });
+  if(window.matchMedia){
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if(mq.addEventListener) mq.addEventListener('change', syncToggle);
+  }
+  syncToggle();
+})();
+</script>
 <script>
 (function(){
   var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-toggle]'));
@@ -537,7 +599,7 @@
       if(on) selected.push({name:name, price:price});
     });
     if(!selected.length){
-      rowsEl.innerHTML = '<div class="est-row"><span style="color:#A9A69C">No builds selected yet</span><span>—</span></div>';
+      rowsEl.innerHTML = '<div class="est-row"><span style="color:var(--muted)">No builds selected yet</span><span>—</span></div>';
       totalEl.textContent = '$0';
       headline.textContent = 'Select builds above to see your total.';
       return;

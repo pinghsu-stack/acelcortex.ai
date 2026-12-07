@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Your first 30 days — acel·cortex</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --paper: #F5F2EC;
+        --ink: #141414;
+        --green: #10846C;
+        --card: #FDFCFA;
+        --hairline: rgba(20, 20, 20, 0.16);
+        --muted: rgba(20, 20, 20, 0.62);
+        --radius: 12px;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 40px 28px 0;
+      }
+
+      /* ---------- Header ---------- */
+      .wordmark {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      .wordmark .dot, .foot .dot { color: var(--green); }
+      .wordmark-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding-bottom: 22px;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .header-tag {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      h1 {
+        font-size: clamp(38px, 6vw, 58px);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.04;
+        margin: 34px 0 14px;
+      }
+      .subline {
+        font-size: clamp(16px, 2.2vw, 19px);
+        line-height: 1.55;
+        color: var(--muted);
+        max-width: 620px;
+        margin: 0;
+      }
+
+      /* ---------- Legend ---------- */
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 28px;
+        align-items: center;
+        margin-top: 28px;
+        padding: 14px 18px;
+        background: var(--card);
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius);
+      }
+      .legend-label {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 14.5px;
+        font-weight: 500;
+      }
+      .mark {
+        flex: 0 0 auto;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+      .mark-acel { background: var(--green); }
+      .mark-you { background: transparent; border: 2px solid var(--ink); }
+
+      /* ---------- Timeline ---------- */
+      .timeline {
+        margin-top: 44px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        position: relative;
+      }
+      /* track */
+      .timeline::before {
+        content: "";
+        position: absolute;
+        top: 15px;
+        left: 16px;
+        right: 16px;
+        height: 2px;
+        background: var(--hairline);
+      }
+      .phase { position: relative; display: flex; flex-direction: column; }
+      .node-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 32px;
+        position: relative;
+        z-index: 1;
+      }
+      .node {
+        width: 32px;
+        height: 32px;
+        flex: 0 0 32px;
+        border-radius: 50%;
+        background: var(--green);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 700;
+        border: 3px solid var(--paper);
+        box-shadow: 0 0 0 1px var(--hairline);
+      }
+      .node-step {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--green);
+        background: var(--paper);
+        padding: 4px 10px 4px 2px;
+      }
+      .card {
+        margin-top: 20px;
+        background: var(--card);
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius);
+        padding: 24px 22px 20px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .phase-label {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--green);
+        margin: 0 0 8px;
+      }
+      .phase-title {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        margin: 0 0 18px;
+      }
+      .items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+      .items li {
+        display: flex;
+        gap: 11px;
+        align-items: flex-start;
+        padding: 9px 0;
+        font-size: 15px;
+        line-height: 1.45;
+        border-top: 1px solid var(--hairline);
+      }
+      .items li:first-child { border-top: none; padding-top: 2px; }
+      .items li .mark { margin-top: 5px; }
+      .group-sep {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 0 2px;
+      }
+      .group-sep span {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .group-sep::after { content: ""; flex: 1; height: 1px; background: var(--hairline); }
+
+      /* ---------- After day 30 ---------- */
+      .after {
+        margin-top: 40px;
+        background: var(--ink);
+        color: var(--paper);
+        border-radius: var(--radius);
+        padding: 30px 32px;
+      }
+      .after-label {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #4FC9A8;
+        margin: 0 0 12px;
+      }
+      .after p.body {
+        margin: 0;
+        font-size: clamp(16px, 2.1vw, 19px);
+        line-height: 1.6;
+        max-width: 880px;
+      }
+      .after strong { color: #fff; font-weight: 700; }
+
+      /* ---------- Footer ---------- */
+      footer {
+        margin-top: 36px;
+        border-top: 1px solid var(--hairline);
+        padding: 20px 0 34px;
+      }
+      .foot {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        text-align: center;
+      }
+      .foot .wm { color: var(--ink); font-weight: 600; }
+
+      /* ---------- Mobile: vertical timeline ---------- */
+      @media (max-width: 760px) {
+        .wrap { padding: 28px 20px 0; }
+        .timeline { grid-template-columns: 1fr; gap: 30px; }
+        .timeline::before {
+          top: 16px;
+          bottom: 16px;
+          left: 15px;
+          right: auto;
+          width: 2px;
+          height: auto;
+        }
+        .card { margin-top: 14px; margin-left: 44px; }
+        .node-row { padding-left: 0; }
+        .after { padding: 26px 22px; }
+      }
+      @media print {
+        body { background: #fff; }
+        .wrap { max-width: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="wordmark-row">
+          <div class="wordmark">acel<span class="dot">·</span>cortex</div>
+          <div class="header-tag">Consulting builds</div>
+        </div>
+        <h1>Your first 30 days</h1>
+        <p class="subline">How a consulting build runs, from scope call to handover. You sign off each phase before we move on.</p>
+
+        <div class="legend" aria-label="Who owns each item">
+          <span class="legend-label">Who does it</span>
+          <span class="legend-item"><span class="mark mark-acel" aria-hidden="true"></span> acel·cortex</span>
+          <span class="legend-item"><span class="mark mark-you" aria-hidden="true"></span> You</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="timeline" aria-label="Your first 30 days, phase by phase">
+
+          <article class="phase">
+            <div class="node-row">
+              <div class="node" aria-hidden="true">1</div>
+              <div class="node-step">Phase 1</div>
+            </div>
+            <div class="card">
+              <p class="phase-label">Days 1–7</p>
+              <h2 class="phase-title">Discover &amp; blueprint</h2>
+              <ul class="items">
+                <li><span class="mark mark-acel" role="img" aria-label="acel·cortex"></span><span>Platform and access audit</span></li>
+                <li><span class="mark mark-acel" role="img" aria-label="acel·cortex"></span><span>Scope confirmed in writing</span></li>
+                <li><span class="mark mark-acel" role="img" aria-label="acel·cortex"></span><span>Acceptance test list agreed</span></li>
+              </ul>
+              <div class="group-sep" aria-hidden="true"><span>Your part</span></div>
+              <ul class="items">
+                <li><span class="mark mark-you" role="img" aria-label="You"></span><span>Platform access and logins</span></li>
+                <li><span class="mark mark-you" role="img" aria-label="You"></span><span>One point of contact</span></li>
+                <li><span class="mark mark-you" role="img" aria-label="You"></span><span>Sign off the blueprint</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="phase">
+            <div class="node-row">
+              <div class="node" aria-hidden="true">2</div>
+              <div class="node-step">Phase 2</div>
+            </div>
+            <div class="card">
+              <p class="phase-label">Days 8–21</p>
+              <h2 class="phase-title">Build &amp; test</h2>
+              <ul class="items">
+                <li><span class="mark mark-acel" role="img" aria-label="acel·cortex"></span><span>Builds configured on your platform</span></li>
+                <li><span class="mark mark-acel" role="img" aria-label="acel·cortex"></span><span>Tested against the acceptance list</span></li>
+                <li><span class="mark mark-acel" role="img" aria-label="acel·cortex"></span><span>Two revision rounds per phase</span></li>
+              </ul>
+              <div class="group-sep" aria-hidden="true"><span>Your part</span></div>
+              <ul class="items">
+                <li><span class="mark mark-you" role="img" aria-label="You"></span><span>Feedback within 5 business days</span></li>
+                <li><span class="mark mark-you" role="img" aria-label="You"></span><span>Test with your team</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="phase">
+            <div class="node-row">
+              <div class="node" aria-hidden="true">3</div>
+              <div class="node-step">Phase 3</div>
+            </div>
+            <div class="card">
+              <p class="phase-label">Days 22–30</p>
+              <h2 class="phase-title">Train &amp; hand over</h2>
+              <ul class="items">
+                <li><span class="mark mark-acel" role="img" aria-label="acel·cortex"></span><span>Live training call, recorded</span></li>
+                <li><span class="mark mark-acel" role="img" aria-label="acel·cortex"></span><span>Runbook and documentation</span></li>
+                <li><span class="mark mark-acel" role="img" aria-label="acel·cortex"></span><span>Support agent set up on your runbook</span></li>
+                <li><span class="mark mark-acel" role="img" aria-label="acel·cortex"></span><span>Handover call running the acceptance list live</span></li>
+              </ul>
+              <div class="group-sep" aria-hidden="true"><span>Your part</span></div>
+              <ul class="items">
+                <li><span class="mark mark-you" role="img" aria-label="You"></span><span>Confirm acceptance</span></li>
+                <li><span class="mark mark-you" role="img" aria-label="You"></span><span>Balance paid before handover</span></li>
+              </ul>
+            </div>
+          </article>
+
+        </section>
+
+        <section class="after" aria-label="After day 30">
+          <p class="after-label">After day 30</p>
+          <p class="body"><strong>You own it. No monthly fee.</strong> If something breaks or you want changes, consulting time is $175/hr in 30-minute intervals on your card on file, approved by you in writing first. Your support agent answers basic questions any time, free.</p>
+        </section>
+      </main>
+
+      <footer>
+        <p class="foot"><span class="wm">acel<span class="dot">·</span>cortex</span> · consulting builds · acelcortex.ai/consulting-builds</p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,19 +15,13 @@
     --line:#D9D4C8; --line-2:#C9C3B4; --green:#10846C; --green-dark:#0B6B56; --green-soft:#E3EFEA;
     --card:#FFFEFB; --radius:12px; --panel-2:#CFCBC0;
   }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme]){
-      --paper:#131311; --paper-2:#1C1C19; --ink:#F5F2EC; --ink-2:#D8D4C8; --muted:#9A978C;
-      --line:#2E2E2A; --line-2:#3A3A35; --green:#2DBE9A; --green-dark:#2DBE9A; --green-soft:#17302A;
-      --card:#1A1A17; --panel-2:#3A3A36;
-    }
-  }
   :root[data-theme="dark"]{
     --paper:#131311; --paper-2:#1C1C19; --ink:#F5F2EC; --ink-2:#D8D4C8; --muted:#9A978C;
     --line:#2E2E2A; --line-2:#3A3A35; --green:#2DBE9A; --green-dark:#2DBE9A; --green-soft:#17302A;
     --card:#1A1A17; --panel-2:#3A3A36; color-scheme:dark;
   }
   :root[data-theme="light"]{ color-scheme:light; }
+  *,*::before,*::after{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--paper);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   a{color:inherit}
@@ -43,7 +37,7 @@
   .navlinks a{text-decoration:none;color:var(--ink-2)}
   .navlinks a:hover{color:var(--green)}
   @media(min-width:820px){.navlinks{display:flex}}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 20px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--ink);cursor:pointer;font-family:inherit;line-height:1;white-space:nowrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 20px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--ink);cursor:pointer;font-family:inherit;line-height:1.25;white-space:normal;text-align:center;max-width:100%;min-width:0}
   .btn-primary{background:var(--ink);color:var(--paper)}
   .btn-primary:hover{background:var(--green-dark);border-color:var(--green-dark);color:#fff}
   .btn-ghost{background:transparent;color:var(--ink)}
@@ -57,10 +51,7 @@
   .theme-toggle .icon-sun{display:none}
   :root[data-theme="dark"] .theme-toggle .icon-sun{display:block}
   :root[data-theme="dark"] .theme-toggle .icon-moon{display:none}
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme]) .theme-toggle .icon-sun{display:block}
-    :root:not([data-theme]) .theme-toggle .icon-moon{display:none}
-  }
+
   /* Hero */
   .hero{padding:52px 0 36px;border-bottom:1px solid var(--line)}
   @media(min-width:820px){.hero{padding:76px 0 52px}}
@@ -103,7 +94,6 @@
   .estimator{margin-top:16px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;gap:20px}
   @media(min-width:820px){.estimator{grid-template-columns:1.3fr .7fr;align-items:center}}
   .estimator .mono{color:#0A5E4D}
-  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .estimator .mono{color:#8FE3CD} }
   :root[data-theme="dark"] .estimator .mono{color:#8FE3CD}
   .estimator h3{margin:8px 0 8px;font-size:1.5rem;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
   .estimator p{margin:0;color:var(--muted);line-height:1.55;font-size:.95rem}
@@ -112,10 +102,18 @@
   .est-row:last-of-type{border-bottom:0}
   .est-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:14px;border-top:1px solid var(--line-2)}
   .est-total .mono{color:var(--muted)}
-  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .estimator .est-total .mono{color:var(--muted)} }
-  :root[data-theme="dark"] .estimator .est-total .mono{color:var(--muted)}
   .est-total b{font-size:2rem;letter-spacing:-.03em;color:var(--ink)}
   .est-note{font-size:.8rem;color:var(--muted);line-height:1.5;margin-top:10px}
+  .estimator>*{min-width:0}
+  .est-box{min-width:0;max-width:100%}
+  .est-deposit{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;padding:12px 0 0;border-top:1px dashed var(--line-2)}
+  .est-deposit span{font-size:.86rem;color:var(--ink-2);line-height:1.4}
+  .est-deposit b{font-size:1.35rem;letter-spacing:-.02em;color:var(--green-dark);white-space:nowrap}
+  :root[data-theme="dark"] .est-deposit b{color:var(--green)}
+  .est-balance{font-size:.8rem;color:var(--muted);line-height:1.5;margin-top:6px}
+  .est-actions{display:flex;flex-direction:column;gap:10px;margin-top:14px;width:100%}
+  .est-actions .btn{width:100%;margin:0}
+  .est-actions [hidden]{display:none!important}
   /* How it works — horizontal timeline */
   .tl-legend{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:flex-end;margin-bottom:20px}
   .tl-legend span{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.09em;font-size:.66rem;font-weight:600;color:var(--ink-2)}
@@ -196,10 +194,6 @@
   .final .btn.alt:hover{border-color:var(--paper);color:var(--paper)}
   .panel.warn .mono{color:#0A5E4D}
   /* Mono labels: Green Deep in light mode, soft green in dark mode (the final CTA panel flips, so its label flips the other way) */
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]) :is(.section-head .mono,.tl-strip .mono,.tl-col .mono,.tl-label.p3,.tl-label.end,.panel.warn .mono){color:#8FE3CD}
-    :root:not([data-theme="light"]) .final .mono{color:#0A5E4D}
-  }
   :root[data-theme="dark"] :is(.section-head .mono,.tl-strip .mono,.tl-col .mono,.tl-label.p3,.tl-label.end,.panel.warn .mono){color:#8FE3CD}
   :root[data-theme="dark"] .final .mono{color:#0A5E4D}
   footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem;line-height:1.6}
@@ -229,7 +223,7 @@
   <div class="wrap hero">
     <span class="eyebrow mono"><span class="dot"></span> Consulting builds &nbsp;·&nbsp; Offered after we speak</span>
     <h1>We build it on your platform. <em>You own it.</em></h1>
-    <p class="lede">Hire our engineering team to build the maintenance, accounting, management, and leasing tools you need, inside the software you already use. No hiring overhead. No ongoing maintenance fee. No platform to migrate to. We only offer a build after we have spoken with you and identified the scope of work together, so this page is the reference for that conversation, not a public checkout.</p>
+    <p class="lede">Hire our engineering team to build the maintenance, accounting, management, and leasing tools you need, inside the software you already use. No hiring overhead. No ongoing maintenance fee. No platform to migrate to. Scope is still identified together on a call and confirmed in writing before building begins. If you already know what you need, you can pay the 50% deposit below to start, and we confirm scope right after.</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#builds">See the builds, $5,000 each</a>
       <a class="btn btn-ghost" href="#how">How it works</a>
@@ -333,13 +327,18 @@
         <div>
           <span class="mono">Your estimate</span>
           <h3 id="estHeadline">Select builds above to see your total.</h3>
-          <p>List price is $5,000 per complete build, whether you use every feature in it or not. Nothing is confirmed or charged from this page. On a call we identify the scope of work first, confirm in writing what fits a standard build, and quote anything custom before you pay anything. If multiple builds share the same property, platform, and setup work, we will tell you on that call where the shared work changes the quote.</p>
+          <p>List price is $5,000 per complete build, whether you use every feature in it or not. Select your builds and you can pay the 50% deposit right here to start, $2,500 per build, with the balance due before handover. We still confirm the scope of work with you on a call and in writing before building begins, and anything custom is quoted before it is charged. Prefer to talk first? Book a call instead, the price is the same either way.</p>
         </div>
         <div class="est-box">
           <div id="estRows"><div class="est-row"><span style="color:var(--muted)">No builds selected yet</span><span>—</span></div></div>
           <div class="est-total"><span class="mono">Total · one-time</span><b id="estTotal">$0</b></div>
+          <div class="est-deposit" id="estDepositRow" hidden><span>Due today to start<br>50% deposit</span><b id="estDeposit">$0</b></div>
+          <p class="est-balance" id="estBalance" hidden>Balance due before handover: <strong id="estBalanceAmt" style="color:var(--ink)">$0</strong>. The deposit is credited toward your build, and if we cannot take your build on after the scope call, the deposit is refunded in full.</p>
           <p class="est-note">Plus your own third-party costs (software, phone numbers, API usage), paid directly on your accounts. Custom features are quoted separately, see scope below. Removing a feature from a build does not reduce the total.</p>
-          <a class="btn btn-green" style="width:100%;margin-top:14px" href="https://calendly.com/ping-acelcortex/30min" target="_blank" rel="noopener">Book a call to identify scope</a>
+          <div class="est-actions">
+            <a class="btn btn-green" id="payBtn" href="https://buy.stripe.com/bJe4gz6bwdcPfUWfGgdAk09" target="_blank" rel="noopener" hidden>Pay 50% deposit to start</a>
+            <a class="btn btn-ghost" id="bookBtn" href="https://calendly.com/ping-acelcortex/30min" target="_blank" rel="noopener">Book a call to identify scope</a>
+          </div>
         </div>
       </div>
     </div>
@@ -521,10 +520,10 @@
     <div class="wrap">
       <div class="section-head"><span class="mono">05 — Questions</span><h2>Good to know before we start.</h2></div>
       <div class="faq">
-        <details><summary><span>Can I buy a build directly from this page</span><span>+</span></summary><p>No, and that is deliberate. We offer builds to operators we have spoken with, because the right build depends on your platform, your portfolio, and your workflow. Book a call first. On that call we identify the scope of work together, confirm it in writing, and only then does a build start. If we have already spoken, this page is your reference for the terms we discussed.</p></details>
+        <details><summary><span>Can I pay directly from this page</span><span>+</span></summary><p>Yes. Select your builds above and pay the 50% deposit to start, $2,500 per build, with the balance due before handover. Paying the deposit does not skip the scope step: we still get on a call, identify the scope of work together, and confirm it in writing before building begins. The deposit is credited toward your build, and if we cannot take your build on after the scope call, the deposit is refunded in full. Prefer to talk first? Book a call instead, the price is the same either way.</p></details>
         <details><summary><span>Can I remove features from a build to lower the price</span><span>+</span></summary><p>No. Each build is one complete system at one flat price, and the features inside it are not priced separately. The price covers the design, setup, testing, training, and handover of the whole system, not a list of parts. If a feature does not apply to you, we leave it turned off and the price stays $5,000. If what you need is genuinely different from the standard build, we scope it as custom work and quote it in writing instead.</p></details>
         <details><summary><span>Is $5,000 the final price for my project</span><span>+</span></summary><p>It is the price for a standard build as defined above. If your scope needs custom integrations, extra properties, or features outside the build card, we quote that separately in writing before any work starts. Custom builds can cost more — that is stated here so there are no surprises later.</p></details>
-        <details><summary><span>How do payments work</span><span>+</span></summary><p>For a build: 50% to start, 50% before the handover call. Each phase is signed off as we go, feedback within 5 business days, and a signed-off phase can only be changed as a paid change order. Prices are in USD.</p></details>
+        <details><summary><span>How do payments work</span><span>+</span></summary><p>For a build: 50% to start, paid from this page when you select your builds ($2,500 per build), and 50% before the handover call. The deposit is credited toward your build, and if we cannot take your build on after the scope call, it is refunded in full. Each phase is signed off as we go, feedback within 5 business days, and a signed-off phase can only be changed as a paid change order. Prices are in USD.</p></details>
         <details><summary><span>How do I pay for consulting time after handover</span><span>+</span></summary><p>You keep a card on file and sign a written authorization before handover. Consulting time is $175/hr, billed in 30-minute intervals to that card, only for work you approve. We estimate the work and get your written approval first, then charge the card. You get a receipt with the time logged after every charge. No approval, no charge.</p></details>
         <details><summary><span>What counts as a revision</span><span>+</span></summary><p>Tweaks to the agreed flows — wording, questions, triage rules, notice templates — up to 2 rounds per phase. A new feature, a new property, or a new integration is not a revision. Extra ideas go on a phase 2 list and are priced at handover.</p></details>
         <details><summary><span>How is handover accepted</span><span>+</span></summary><p>On a live call we run the agreed test scenarios together. You then have 5 business days to report anything on that list that fails. If we hear nothing, the build is accepted. Requests outside the test list are handled as change orders.</p></details>
@@ -540,11 +539,11 @@
     <div class="wrap">
       <div class="final">
         <span class="mono">Next step</span>
-        <h2>It starts with a conversation, not a checkout.</h2>
-        <p>If we have already spoken, you know which builds we discussed, and this page has the terms. If we have not, book a call and bring your platform, your unit count, and the work you want off your team's plate. We will identify the scope of work together, confirm what fits a standard build, quote anything custom in writing, and give you a timeline before you pay anything.</p>
+        <h2>Start with a call, or start with the deposit.</h2>
+        <p>If we have already spoken, you know which builds we discussed, and this page has the terms. If we have not, book a call and bring your platform, your unit count, and the work you want off your team's plate, and we will identify the scope of work together. Already decided? Select your builds above and pay the 50% deposit to start, we confirm scope on a call right after, and the deposit is refunded in full if we cannot take your build on.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px">
           <a class="btn" href="https://calendly.com/ping-acelcortex/30min" target="_blank" rel="noopener">Book a call</a>
-          <a class="btn alt" href="#builds">Back to the builds</a>
+          <a class="btn alt" href="#builds">Pick builds &amp; pay deposit</a>
         </div>
       </div>
     </div>
@@ -562,31 +561,37 @@
 (function(){
   var root = document.documentElement;
   var toggle = document.getElementById('themeToggle');
-  function systemDark(){ return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; }
-  function effectiveDark(){
-    var t = root.getAttribute('data-theme');
-    if(t === 'dark') return true;
-    if(t === 'light') return false;
-    return systemDark();
-  }
+  /* Light mode is the default. Dark applies only when the visitor toggles it. */
+  if(root.getAttribute('data-theme') !== 'dark') root.setAttribute('data-theme', 'light');
+  function effectiveDark(){ return root.getAttribute('data-theme') === 'dark'; }
   function syncToggle(){ toggle.setAttribute('aria-pressed', effectiveDark() ? 'true' : 'false'); }
   toggle.addEventListener('click', function(){
     root.setAttribute('data-theme', effectiveDark() ? 'light' : 'dark');
     syncToggle();
   });
-  if(window.matchMedia){
-    var mq = window.matchMedia('(prefers-color-scheme: dark)');
-    if(mq.addEventListener) mq.addEventListener('change', syncToggle);
-  }
   syncToggle();
 })();
 </script>
 <script>
 (function(){
+  /* Live Stripe payment links. Key = number of builds selected.
+     Deposit charged = 50% of the selected total. */
+  var PAYMENT_LINKS = {
+    1: 'https://buy.stripe.com/bJe4gz6bwdcPfUWfGgdAk09',
+    2: 'https://buy.stripe.com/5kQeVd7fA0q3aAC51CdAk0a',
+    3: 'https://buy.stripe.com/28E9AT6bw1u7aAC51CdAk0b',
+    4: 'https://buy.stripe.com/28E8wP43o8Wz8su3XydAk0c'
+  };
   var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-toggle]'));
   var rowsEl = document.getElementById('estRows');
   var totalEl = document.getElementById('estTotal');
   var headline = document.getElementById('estHeadline');
+  var payBtn = document.getElementById('payBtn');
+  var bookBtn = document.getElementById('bookBtn');
+  var depositRow = document.getElementById('estDepositRow');
+  var depositEl = document.getElementById('estDeposit');
+  var balanceEl = document.getElementById('estBalance');
+  var balanceAmt = document.getElementById('estBalanceAmt');
   function fmt(n){ return '$' + n.toLocaleString('en-US'); }
   function render(){
     var selected = [];
@@ -602,12 +607,25 @@
       rowsEl.innerHTML = '<div class="est-row"><span style="color:var(--muted)">No builds selected yet</span><span>—</span></div>';
       totalEl.textContent = '$0';
       headline.textContent = 'Select builds above to see your total.';
+      payBtn.hidden = true;
+      depositRow.hidden = true;
+      balanceEl.hidden = true;
+      bookBtn.textContent = 'Book a call to identify scope';
       return;
     }
     rowsEl.innerHTML = selected.map(function(s){ return '<div class="est-row"><span>'+s.name+'</span><span>'+fmt(s.price)+'</span></div>'; }).join('');
     var total = selected.reduce(function(a,s){return a+s.price;},0);
+    var deposit = total / 2;
     totalEl.textContent = fmt(total);
     headline.textContent = selected.length === 1 ? 'One build selected.' : selected.length + ' builds selected.';
+    depositEl.textContent = fmt(deposit);
+    balanceAmt.textContent = fmt(total - deposit);
+    depositRow.hidden = false;
+    balanceEl.hidden = false;
+    payBtn.hidden = false;
+    payBtn.href = PAYMENT_LINKS[selected.length] || PAYMENT_LINKS[1];
+    payBtn.textContent = 'Pay 50% deposit to start — ' + fmt(deposit);
+    bookBtn.textContent = 'Book a call first';
   }
   buttons.forEach(function(btn){
     btn.addEventListener('click', function(){

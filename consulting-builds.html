@@ -114,6 +114,19 @@
   .est-actions{display:flex;flex-direction:column;gap:10px;margin-top:14px;width:100%}
   .est-actions .btn{width:100%;margin:0}
   .est-actions [hidden]{display:none!important}
+  /* Size bands */
+  .bands{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .bands .mono{color:#0A5E4D}
+  :root[data-theme="dark"] .bands .mono{color:#8FE3CD}
+  .bands h3{margin:8px 0 8px;font-size:1.3rem;letter-spacing:-.02em;line-height:1.15}
+  .bands .bands-caption{margin:0 0 6px;color:var(--ink-2);line-height:1.55;font-size:.95rem;max-width:720px}
+  .band-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+  .band-row:first-of-type{margin-top:10px}
+  .band-row .band-size{font-weight:600;font-size:.98rem}
+  .band-row .band-price{font-weight:700;letter-spacing:-.02em;white-space:nowrap;text-align:right}
+  .band-row .band-price a{color:var(--green-dark);text-decoration:underline;text-underline-offset:3px}
+  :root[data-theme="dark"] .band-row .band-price a{color:var(--green)}
+  .est-band-note{font-size:.85rem;color:var(--muted);line-height:1.55;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
   /* How it works — horizontal timeline */
   .tl-legend{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:flex-end;margin-bottom:20px}
   .tl-legend span{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.09em;font-size:.66rem;font-weight:600;color:var(--ink-2)}
@@ -260,11 +273,11 @@
     <h1>We build it on your platform. <em>You own it.</em></h1>
     <p class="lede">Hire our engineering team to build the maintenance, accounting, management, and leasing tools you need, inside the software you already use. No hiring overhead. No ongoing maintenance fee. No platform to migrate to. Scope is still identified together on a call and confirmed in writing before building begins. If you already know what you need, you can pay the 50% deposit below to start, and we confirm scope right after.</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="#builds">See the builds, $5,000 each</a>
+      <a class="btn btn-primary" href="#builds">See the builds, from $5,000 each</a>
       <a class="btn btn-ghost" href="#how">How it works</a>
     </div>
     <div class="hero-meta" aria-label="Key terms">
-      <div class="meta-cell"><b>$5,000</b><span>Per build, flat, for the complete build. Paid 50% to start, 50% before handover.</span></div>
+      <div class="meta-cell"><b>from $5,000</b><span>Per build, for the complete build, priced by your portfolio size band. Paid 50% to start, 50% before handover.</span></div>
       <div class="meta-cell"><b>$0 / mo</b><span>No monthly fee after handover. You run it, you control it.</span></div>
       <div class="meta-cell"><b>100% yours</b><span>You own the codebase, the accounts, and the data.</span></div>
       <div class="meta-cell"><b>Worldwide</b><span>Built for property managers anywhere your platform runs, on Buildium, AppFolio, Rent Manager, and similar platforms.</span></div>
@@ -276,14 +289,14 @@
     <div class="wrap">
       <div class="section-head">
         <span class="mono">01 — Pick your builds</span>
-        <h2>Each build is $5,000. Pick only what you need.</h2>
+        <h2>Each build is from $5,000. Pick only what you need.</h2>
         <p>Every build is a complete, working system, not advice, not a prototype. We design it, build it on your platform, test it against agreed scenarios, train your team, and hand it over with a written runbook. A few of our clients already run this setup. You choose which builds you need. Inside a build, the system comes as one complete package, at one price.</p>
       </div>
 
       <div class="builds" id="buildGrid">
         <!-- Maintenance -->
         <article class="build" data-name="Maintenance app" data-price="5000">
-          <div class="build-top"><span class="build-num">BUILD 01</span><div class="price"><b>$5,000</b><span>USD · per build</span></div></div>
+          <div class="build-top"><span class="build-num">BUILD 01</span><div class="price"><b>from $5,000</b><span>USD · per build</span></div></div>
           <h3>Maintenance app</h3>
           <p class="sub">A 24/7 tenant line that troubleshoots first, dispatches only when needed, and documents everything.</p>
           <ul class="feat">
@@ -294,11 +307,11 @@
             <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Work orders created in your system</li>
             <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Photos, notes, and status updates logged</li>
           </ul>
-          <div class="build-foot"><p class="bestfor">Best for: after-hours calls landing on personal phones and maintenance knowledge stuck in one person's head.</p><button class="btn toggle-btn" type="button" aria-pressed="false" data-toggle>Add maintenance — $5,000</button></div>
+          <div class="build-foot"><p class="bestfor">Best for: after-hours calls landing on personal phones and maintenance knowledge stuck in one person's head.</p><button class="btn toggle-btn" type="button" aria-pressed="false" data-toggle>Add maintenance — from $5,000</button></div>
         </article>
         <!-- Accounting -->
         <article class="build" data-name="Accounting app" data-price="5000">
-          <div class="build-top"><span class="build-num">BUILD 02</span><div class="price"><b>$5,000</b><span>USD · per build</span></div></div>
+          <div class="build-top"><span class="build-num">BUILD 02</span><div class="price"><b>from $5,000</b><span>USD · per build</span></div></div>
           <h3>Accounting app</h3>
           <p class="sub">Invoice and AP processing that reads, codes, and queues bills for approval — without manual data entry.</p>
           <ul class="feat">
@@ -309,11 +322,11 @@
             <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Billing review queue for PM approval</li>
             <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Owner charges from a receipt photo, rent payment queue</li>
           </ul>
-          <div class="build-foot"><p class="bestfor">Best for: AP backlogs, month-end cleanup, and owners questioning charges.</p><button class="btn toggle-btn" type="button" aria-pressed="false" data-toggle>Add accounting — $5,000</button></div>
+          <div class="build-foot"><p class="bestfor">Best for: AP backlogs, month-end cleanup, and owners questioning charges.</p><button class="btn toggle-btn" type="button" aria-pressed="false" data-toggle>Add accounting — from $5,000</button></div>
         </article>
         <!-- Management -->
         <article class="build" data-name="Management app" data-price="5000">
-          <div class="build-top"><span class="build-num">BUILD 03</span><div class="price"><b>$5,000</b><span>USD · per build</span></div></div>
+          <div class="build-top"><span class="build-num">BUILD 03</span><div class="price"><b>from $5,000</b><span>USD · per build</span></div></div>
           <h3>Management app</h3>
           <p class="sub">The everyday admin work — notices, utility splits, letters, and tasks — handled from one command list.</p>
           <ul class="feat">
@@ -324,11 +337,11 @@
             <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Welcome letters, resident tasks, and owner updates</li>
             <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Email drafts for PM approval, calendar scheduling</li>
           </ul>
-          <div class="build-foot"><p class="bestfor">Best for: repetitive notices, utility split billing, and admin work that eats PM hours every week. Notice forms vary by country and region, we build to yours.</p><button class="btn toggle-btn" type="button" aria-pressed="false" data-toggle>Add management — $5,000</button></div>
+          <div class="build-foot"><p class="bestfor">Best for: repetitive notices, utility split billing, and admin work that eats PM hours every week. Notice forms vary by country and region, we build to yours.</p><button class="btn toggle-btn" type="button" aria-pressed="false" data-toggle>Add management — from $5,000</button></div>
         </article>
         <!-- Leasing -->
         <article class="build" data-name="Leasing app" data-price="5000">
-          <div class="build-top"><span class="build-num">BUILD 04</span><div class="price"><b>$5,000</b><span>USD · per build</span></div></div>
+          <div class="build-top"><span class="build-num">BUILD 04</span><div class="price"><b>from $5,000</b><span>USD · per build</span></div></div>
           <h3>Leasing app</h3>
           <p class="sub">A leasing line that answers, qualifies, and books tours while your team focuses on closing.</p>
           <ul class="feat">
@@ -339,7 +352,7 @@
             <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Application intake and review workflow</li>
             <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Move-in handoff into your PMS</li>
           </ul>
-          <div class="build-foot"><p class="bestfor">Best for: lease-ups, vacant units sitting too long, and teams losing after-hours inquiries.</p><button class="btn toggle-btn" type="button" aria-pressed="false" data-toggle>Add leasing — $5,000</button></div>
+          <div class="build-foot"><p class="bestfor">Best for: lease-ups, vacant units sitting too long, and teams losing after-hours inquiries.</p><button class="btn toggle-btn" type="button" aria-pressed="false" data-toggle>Add leasing — from $5,000</button></div>
         </article>
       </div>
 
@@ -349,7 +362,7 @@
         <h3 style="margin-top:8px">Builds are sold whole. Features are not sold separately.</h3>
         <p>The feature list on each card describes one complete system. It is not a menu to pick from, and it is not priced line by line.</p>
         <ul class="checklist">
-          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>The $5,000 price covers the build as a whole: design, setup, testing, training, and handover</li>
+          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>Your per build price covers the build as a whole: design, setup, testing, training, and handover</li>
           <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>If you do not need a feature inside a build, we simply do not turn it on. The price does not change</li>
           <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>We do not offer partial builds, feature removals for a discount, or per feature pricing</li>
           <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>Want something different from the standard build? That is a custom scope, identified and quoted in writing before work starts</li>
@@ -357,12 +370,25 @@
         <p style="margin-top:14px;font-weight:600;color:var(--ink)">This keeps it simple for both sides: pick your builds, we identify the scope together, the price is the price.</p>
       </div>
 
+      <!-- Size bands -->
+      <div class="bands" id="size-bands">
+        <span class="mono">Pricing by portfolio size</span>
+        <h3>Per build price follows your portfolio size.</h3>
+        <p class="bands-caption">The build and its standard items are the same at every size, what changes is the scale it is configured across.</p>
+        <div class="band-row"><span class="band-size">Up to 250 units</span><span class="band-price">$5,000 per build</span></div>
+        <div class="band-row"><span class="band-size">251 to 1,000 units</span><span class="band-price">$7,500 per build</span></div>
+        <div class="band-row"><span class="band-size">1,001 to 2,500 units</span><span class="band-price">$10,000 per build</span></div>
+        <div class="band-row"><span class="band-size">Over 2,500 units</span><span class="band-price"><a href="https://calendly.com/ping-acelcortex/discovery-call" target="_blank" rel="noopener">Quoted separately</a></span></div>
+        <p class="bands-caption" style="margin-top:10px">Over 2,500 units, book a <a href="https://calendly.com/ping-acelcortex/discovery-call" target="_blank" rel="noopener" style="color:var(--green-dark);text-decoration:underline;text-underline-offset:3px">discovery call</a> and we quote your builds on the call.</p>
+      </div>
+
       <!-- Estimator -->
       <div class="estimator" aria-live="polite">
         <div>
           <span class="mono">Your estimate</span>
           <h3 id="estHeadline">Select builds above to see your total.</h3>
-          <p>List price is $5,000 per complete build, whether you use every feature in it or not. Select your builds and you can pay the 50% deposit right here to start, $2,500 per build, with the balance due before handover. We still confirm the scope of work with you on a call and in writing before building begins, and anything custom is quoted before it is charged. Prefer to talk first? Book a call instead, the price is the same either way.</p>
+          <p>Standard band list price is $5,000 per complete build, whether you use every feature in it or not. Select your builds and you can pay the 50% deposit right here to start, $2,500 per build, with the balance due before handover. We still confirm the scope of work with you on a call and in writing before building begins, and anything custom is quoted before it is charged. Prefer to talk first? Book a call instead, the price is the same either way.</p>
+          <p class="est-band-note">Standard band, up to 250 units. Larger portfolio? Your per build price follows the bands above, book a discovery call and we confirm your deposit amount on the call.</p>
         </div>
         <div class="est-box">
           <div id="estRows"><div class="est-row"><span style="color:var(--muted)">No builds selected yet</span><span>—</span></div></div>
@@ -474,15 +500,15 @@
     <div class="wrap">
       <div class="section-head">
         <span class="mono">03 — Scope</span>
-        <h2>What $5,000 covers, and what it does not.</h2>
-        <p>A standard build is defined so the price can stay flat. The scope of work for your project is identified with you on a call and confirmed in writing before the price is locked. Anything outside it is quoted before work starts, never added to your bill after the fact.</p>
+        <h2>What your per build price covers, and what it does not.</h2>
+        <p>A standard build is defined so pricing stays clear. Your per build price follows your portfolio size band, see the bands above. The scope of work for your project is identified with you on a call and confirmed in writing before the price is locked. Anything outside it is quoted before work starts, never added to your bill after the fact.</p>
       </div>
       <div class="two-col">
         <div class="panel">
           <h3>Standard build includes</h3>
           <p>Per build, for one property or portfolio on one platform.</p>
           <ul class="checklist">
-            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>Up to 50 units, up to 2 phone numbers</li>
+            <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>One property or portfolio within your size band, up to 2 phone numbers</li>
             <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>Standard flows listed on the build card, as one complete build</li>
             <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>A written scope of work for your project, identified and agreed before work starts</li>
             <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="#10846C" stroke-width="2" stroke-linecap="round"/></svg>Standard integrations with your existing PMS</li>
@@ -544,7 +570,7 @@
       <div style="height:16px"></div>
 
       <div class="compare">
-        <div class="compare-card active"><span class="tag">This page</span><h3>Build on your platform</h3><p><strong style="color:var(--ink)">$5,000 per build, one-time.</strong> You own it and run it yourself.</p><ul><li>Runs on your platform and your accounts</li><li>You own the codebase, full control</li><li>No monthly fee, hourly help at $175/hr charged to your card on file</li><li>Best if you want to keep your stack</li></ul></div>
+        <div class="compare-card active"><span class="tag">This page</span><h3>Build on your platform</h3><p><strong style="color:var(--ink)">From $5,000 per build, one-time, priced by portfolio size.</strong> You own it and run it yourself.</p><ul><li>Runs on your platform and your accounts</li><li>You own the codebase, full control</li><li>No monthly fee, hourly help at $175/hr charged to your card on file</li><li>Best if you want to keep your stack</li></ul></div>
         <div class="compare-card"><span class="tag ghost">Alternative</span><h3>Run it on acel·cortex</h3><p><strong style="color:var(--ink)">Implementation plus a monthly service fee.</strong> We run it for you.</p><ul><li>Runs on our software, maintained by us</li><li>Updates and monitoring included</li><li>Monthly service fee applies</li><li>Best if you do not want to run anything</li></ul><p style="margin-top:14px">That path is always open later if running it yourself stops making sense.</p></div>
       </div>
     </div>
@@ -555,10 +581,11 @@
     <div class="wrap">
       <div class="section-head"><span class="mono">05 — Questions</span><h2>Good to know before we start.</h2></div>
       <div class="faq">
-        <details><summary><span>Can I pay directly from this page</span><span>+</span></summary><p>Yes. Select your builds above and pay the 50% deposit to start, $2,500 per build, with the balance due before handover. Paying the deposit does not skip the scope step: we still get on a call, identify the scope of work together, and confirm it in writing before building begins. The deposit is credited toward your build, and if we cannot take your build on after the scope call, the deposit is refunded in full. Prefer to talk first? Book a call instead, the price is the same either way.</p></details>
-        <details><summary><span>Can I remove features from a build to lower the price</span><span>+</span></summary><p>No. Each build is one complete system at one flat price, and the features inside it are not priced separately. The price covers the design, setup, testing, training, and handover of the whole system, not a list of parts. If a feature does not apply to you, we leave it turned off and the price stays $5,000. If what you need is genuinely different from the standard build, we scope it as custom work and quote it in writing instead.</p></details>
-        <details><summary><span>Is $5,000 the final price for my project</span><span>+</span></summary><p>It is the price for a standard build as defined above. If your scope needs custom integrations, extra properties, or features outside the build card, we quote that separately in writing before any work starts. Custom builds can cost more — that is stated here so there are no surprises later.</p></details>
-        <details><summary><span>How do payments work</span><span>+</span></summary><p>For a build: 50% to start, paid from this page when you select your builds ($2,500 per build), and 50% before the handover call. The deposit is credited toward your build, and if we cannot take your build on after the scope call, it is refunded in full. Each phase is signed off as we go, feedback within 5 business days, and a signed-off phase can only be changed as a paid change order. Prices are in USD.</p></details>
+        <details><summary><span>Can I pay directly from this page</span><span>+</span></summary><p>Yes, at the standard band, up to 250 units. Select your builds above and pay the 50% deposit to start, $2,500 per build, with the balance due before handover. Larger portfolio? Book a discovery call and we confirm your deposit amount on the call. Paying the deposit does not skip the scope step: we still get on a call, identify the scope of work together, and confirm it in writing before building begins. The deposit is credited toward your build, and if we cannot take your build on after the scope call, the deposit is refunded in full. Prefer to talk first? Book a call instead, the price is the same either way.</p></details>
+        <details><summary><span>Can I remove features from a build to lower the price</span><span>+</span></summary><p>No. Each build is one complete system at one per build price for your size band, and the features inside it are not priced separately. The price covers the design, setup, testing, training, and handover of the whole system, not a list of parts. If a feature does not apply to you, we leave it turned off and the price stays at your band price. If what you need is genuinely different from the standard build, we scope it as custom work and quote it in writing instead.</p></details>
+        <details><summary><span>How does pricing change with my portfolio size</span><span>+</span></summary><p>Per build price follows your portfolio size. Up to 250 units is $5,000 per build. 251 to 1,000 units is $7,500 per build. 1,001 to 2,500 units is $10,000 per build. Over 2,500 units is quoted separately, book a discovery call and we quote it there. The build and its standard items are the same at every size, what changes is the scale it is configured across.</p></details>
+        <details><summary><span>Is from $5,000 the final price for my project</span><span>+</span></summary><p>From $5,000 is the starting per build price, at the standard band, up to 250 units. Your actual per build price follows the size bands above. If your scope needs custom integrations, extra properties, or features outside the build card, we quote that separately in writing before any work starts. Custom builds can cost more, that is stated here so there are no surprises later.</p></details>
+        <details><summary><span>How do payments work</span><span>+</span></summary><p>For a build: 50% to start, paid from this page when you select your builds ($2,500 per build at the standard band, up to 250 units), and 50% before the handover call. Larger portfolio? We confirm your deposit amount on the discovery call. The deposit is credited toward your build, and if we cannot take your build on after the scope call, it is refunded in full. Each phase is signed off as we go, feedback within 5 business days, and a signed-off phase can only be changed as a paid change order. Prices are in USD.</p></details>
         <details><summary><span>How do I pay for consulting time after handover</span><span>+</span></summary><p>You keep a card on file and sign a written authorization before handover. Consulting time is $175/hr, billed in 30-minute intervals to that card, only for work you approve. We estimate the work and get your written approval first, then charge the card. You get a receipt with the time logged after every charge. No approval, no charge.</p></details>
         <details><summary><span>What counts as a revision</span><span>+</span></summary><p>Tweaks to the agreed flows — wording, questions, triage rules, notice templates — up to 2 rounds per phase. A new feature, a new property, or a new integration is not a revision. Extra ideas go on a phase 2 list and are priced at handover.</p></details>
         <details><summary><span>How is handover accepted</span><span>+</span></summary><p>On a live call we run the agreed test scenarios together. You then have 5 business days to report anything on that list that fails. If we hear nothing, the build is accepted. Requests outside the test list are handled as change orders.</p></details>
@@ -654,7 +681,7 @@
       var name = card.getAttribute('data-name');
       var price = parseInt(card.getAttribute('data-price'),10);
       var on = btn.getAttribute('aria-pressed') === 'true';
-      btn.textContent = on ? ('✓ Added — ' + name.replace(' app','')) : ('Add ' + name.replace(' app','').toLowerCase() + ' — $5,000');
+      btn.textContent = on ? ('✓ Added — ' + name.replace(' app','')) : ('Add ' + name.replace(' app','').toLowerCase() + ' — from $5,000');
       if(on) selected.push({name:name, price:price});
     });
     if(!selected.length){

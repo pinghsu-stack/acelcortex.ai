@@ -29,6 +29,7 @@
 - Live demo: https://try.acelcortex.ai/
 
 ## Blog
+- How to Start Using AI Agents in a Property Management Company: https://www.acelcortex.ai/blog/start-using-ai-agents
 - Can AI Do Bookkeeping for a Property Management Company? How We Cut Invoice Processing From 7 Steps to 3: https://www.acelcortex.ai/blog/property-management-bookkeeping-ai
 - How to Start a Property Management Company in 2027: 6 Steps From Someone Who Scaled to 800 Units: https://www.acelcortex.ai/blog/start-property-management-company
 - How to Make a Property Management Company Profitable: Hormozi's Money Model Applied: https://www.acelcortex.ai/blog/property-management-money-model

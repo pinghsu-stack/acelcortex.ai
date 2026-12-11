@@ -7,9 +7,9 @@ video_id: CPf-0TRfuHI
 video_title: I Run 800 Units With Fewer Employees. Here's How
 video_upload_date: 2026-10-23
 cluster: AI for Property Management
-status: approved
+status: published
 publish_on: 2026-12-11
-date: 2026-11-13
+date: 2026-12-11
 cta_headline: Want the agents without the trial and error?
 cta_text: Acel Cortex turns your existing processes into AI workflows on top of the property management software you already use, with your team approving every decision.
 ---

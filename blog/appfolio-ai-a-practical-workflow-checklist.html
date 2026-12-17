@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<meta property="og:site_name" content="Acel Cortex Solutions">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F2EC;--paper-2:#EEEAE2;--paper-3:#FBFAF7;--ink:#141414;--ink-soft:#2B2721;--green:#10846C;--green-soft:#4FB89C;--tint:#DCEDE7;--muted:#6B655B;--rule:#E3DED4;--sans:'Space Grotesk',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--mono:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule)}
+.top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between}
+.lockup{display:flex;align-items:center;gap:10px;text-decoration:none}
+.lockup svg{width:28px;height:28px}
+.wordmark{font-weight:500;font-size:20px;letter-spacing:-.04em}
+.wordmark span{color:var(--green)}
+.nav{display:flex;align-items:center;gap:22px}
+.nav .lnk{text-decoration:none;font-size:15px;color:var(--ink-soft)}
+.nav .lnk:hover{color:var(--green)}
+.btn{display:inline-block;text-decoration:none;cursor:pointer;border:0;background:var(--ink);color:var(--paper);font-weight:500;font-size:16px;padding:15px 28px;border-radius:999px;transition:opacity 150ms var(--ease)}
+.btn:hover{opacity:.88}
+.btn-sm{font-size:14px;padding:10px 18px}
+@media(max-width:720px){.nav .lnk{display:none}}
+.draft-bar{background:#B7832A;color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-align:center;padding:8px}
+article{max-width:720px;margin:0 auto;padding:48px 24px 40px}
+.crumb{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.crumb:hover{color:var(--green)}
+h1{font-weight:600;font-size:clamp(30px,4.4vw,44px);letter-spacing:-.035em;line-height:1.1;margin:14px 0 18px}
+.byline{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);margin-bottom:28px}
+.byline img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid var(--rule)}
+.byline b{color:var(--ink);font-weight:500}
+.answer{background:var(--paper-3);border:1px solid var(--rule);border-left:3px solid var(--green);border-radius:10px;padding:18px 22px;margin:0 0 28px}
+.answer .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+.answer p{font-size:17px;line-height:1.6;color:var(--ink-soft)}
+.yt{position:relative;aspect-ratio:16/9;background:var(--ink);border-radius:12px;overflow:hidden;margin:0 0 10px;cursor:pointer}
+.yt img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.yt button{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;border:0;background:var(--green);cursor:pointer;display:grid;place-items:center}
+.yt button svg{width:28px;height:28px;margin-left:4px}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-cap{font-size:14px;color:var(--muted);margin-bottom:36px}
+.yt-cap a{color:var(--green)}
+.body h2{font-size:28px;font-weight:600;letter-spacing:-.025em;line-height:1.2;margin:44px 0 14px}
+.body h3{font-size:21px;font-weight:600;letter-spacing:-.015em;line-height:1.3;margin:30px 0 10px}
+.body p{margin:0 0 18px;color:var(--ink-soft)}
+.body ul,.body ol{margin:0 0 20px 24px;color:var(--ink-soft)}
+.body li{margin:0 0 8px}
+.body blockquote{border-left:3px solid var(--green);padding:4px 0 4px 18px;margin:0 0 20px;font-size:20px;line-height:1.5;color:var(--ink)}
+.body a{color:var(--green)}
+.body figure{margin:28px 0}
+.body figure img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--rule)}
+.body figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.body .tbl{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px;display:block;overflow-x:auto}
+.body .tbl th,.body .tbl td{border:1px solid var(--rule);padding:10px 12px;text-align:left;vertical-align:top}
+.body .tbl th{background:rgba(0,0,0,.04);font-weight:600}
+.body strong{color:var(--ink);font-weight:600}
+.faq{margin-top:48px;border-top:1px solid var(--rule);padding-top:8px}
+.faq h2{font-size:28px;font-weight:600;letter-spacing:-.025em;margin:28px 0 8px}
+.faq details{border-bottom:1px solid var(--rule);padding:16px 0}
+.faq summary{cursor:pointer;font-size:18px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--green);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:10px 0 0;color:var(--ink-soft)}
+.cta{margin:48px 0 0;background:var(--ink);color:var(--paper);border-radius:14px;padding:32px 28px}
+.cta h2{font-size:26px;font-weight:600;letter-spacing:-.025em;line-height:1.2;margin:0 0 10px}
+.cta p{color:#CFC8BC;margin:0 0 20px;font-size:17px}
+.cta .btn{background:var(--green);color:#fff}
+.cta small{display:block;margin-top:16px;font-size:14px;color:#A39C90}
+.cta small a{color:var(--green-soft)}
+.related{margin-top:40px}
+.related .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.related a{display:block;padding:12px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-weight:500}
+.related a:hover{color:var(--green)}
+.vids{margin-top:44px}
+.vids-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.vids-head h2{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.vids-head a{font-size:14px;color:var(--green);text-decoration:none;white-space:nowrap}
+.vids-nav{display:flex;gap:8px}
+.vids-nav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--rule);background:var(--paper-3);cursor:pointer;font-size:18px;color:var(--ink)}
+.vids-nav button:hover{border-color:var(--green);color:var(--green)}
+.vrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:10px;scrollbar-width:thin}
+.vcard{flex:0 0 240px;scroll-snap-align:start;text-decoration:none;color:var(--ink)}
+.vcard .th{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--ink)}
+.vcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s var(--ease)}
+.vcard:hover img{transform:scale(1.04)}
+.vcard .th span{position:absolute;right:8px;bottom:8px;background:rgba(20,20,20,.8);color:#fff;font-size:11px;font-family:var(--mono);letter-spacing:.08em;padding:3px 7px;border-radius:4px}
+.vcard b{display:block;font-size:15px;font-weight:500;line-height:1.35;margin-top:8px}
+.vcard:hover b{color:var(--green)}
+@media(max-width:600px){.vcard{flex-basis:72%}.vids-nav{display:none}}
+footer{background:var(--ink);color:#A39C90;padding:36px 0;font-size:14px;margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer .wordmark{color:var(--paper);font-size:18px}
+footer .wordmark span{color:var(--green-soft)}
+footer a{color:inherit;text-decoration:none;margin-left:18px}
+footer a:hover{text-decoration:underline}
+dialog{border:0;padding:0;margin:auto;width:min(760px,calc(100% - 24px));max-height:calc(100svh - 24px);background:var(--paper-3);color:var(--ink);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.18)}
+dialog::backdrop{background:rgba(20,20,20,.55)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--rule)}
+.dlg-head h2{font-size:20px;font-weight:600;letter-spacing:-.025em}
+.dlg-head button{background:none;border:0;font-size:28px;cursor:pointer;color:var(--muted)}
+.scheduler{position:relative;height:calc(100svh - 100px);max-height:700px}
+.cal-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:15px}
+.scheduler iframe{position:relative;z-index:1}
+</style>
+<title>Appfolio AI: A Practical Workflow Checklist | Acel Cortex</title>
+<meta name="description" content="Use this Appfolio AI checklist to evaluate inbox, maintenance, vendor, and invoice workflows while keeping your existing PMS and team approvals in place.">
+<link rel="canonical" href="https://acelcortex.ai/blog/appfolio-ai-a-practical-workflow-checklist.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Appfolio AI: A Practical Workflow Checklist">
+<meta property="og:url" content="https://acelcortex.ai/blog/appfolio-ai-a-practical-workflow-checklist.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Appfolio AI: A Practical Workflow Checklist","datePublished":"2026-12-17T14:01:57Z","description":"Use this Appfolio AI checklist to evaluate inbox, maintenance, vendor, and invoice workflows while keeping your existing PMS and team approvals in place.","mainEntityOfPage":"https://acelcortex.ai/blog/appfolio-ai-a-practical-workflow-checklist.html","publisher":{"@type":"Organization","name":"Acel Cortex"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="lockup" href="/" aria-label="Acel Cortex home"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="32" fill="none" stroke="#141414" stroke-width="3"/><circle cx="40" cy="40" r="18" fill="none" stroke="#141414" stroke-width="2.5" opacity="0.3"/><circle cx="40" cy="40" r="6" fill="#141414"/><circle cx="66.2" cy="21.6" r="8" fill="#10846C"/></svg><span class="wordmark">acel<span>·</span>cortex</span></a>
+    <nav class="nav">
+      <a class="lnk" href="/maintenance">How it works</a>
+      <a class="lnk" href="/pricing">Pricing</a>
+      <a class="lnk" href="/blog">Blog</a>
+      <a class="lnk" href="/faq">FAQ</a>
+      <a class="btn btn-sm js-book" href="https://calendly.com/ping-acelcortex/30min">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article class="buzzybeacon-article">
+<h1>Appfolio AI: A Practical Workflow Checklist</h1>
+<p><time datetime="2026-12-17">17 December 2026</time></p>
+<p>Appfolio AI means using artificial intelligence to handle defined property-management work alongside AppFolio, especially requests that arrive by email and require sorting, coordination, approval, or invoice posting. It does not require replacing AppFolio.</p>
+<p>This checklist focuses on workflow fit, approval controls, implementation requirements, and pricing scope. It helps operators decide what to test first and what to verify before letting AI take action in a live portfolio.</p>
+<h2>What is Appfolio AI in property management?</h2>
+<p>Appfolio AI is the use of artificial intelligence to assist with defined tasks in an AppFolio back office, such as reviewing maintenance requests, coordinating vendors, and preparing invoice posting.</p>
+<p>AI does not replace AppFolio. AppFolio remains the system of record for properties, leases, tenants, rent, and accounting. AI handles the repetitive work around that system.</p>
+<p>When evaluating AppFolio AI tools, compare them against five practical criteria:</p>
+<ul><li><strong>Workflow fit:</strong> Does the tool address work your admin team already handles, or does it require changing how the team operates?</li><li><strong>AppFolio access:</strong> Can it work with your existing AppFolio setup without moving your portfolio to another platform?</li><li><strong>Approval controls:</strong> Can your team approve actions before AI sends a notice, books a vendor, or posts an invoice?</li><li><strong>Traceability:</strong> Can staff see the request, approval, vendor communication, and resulting transaction when a question arises?</li><li><strong>Time to value:</strong> How long does setup take, and which task will the team measure first?</li></ul>
+<p>A useful first step is to select one repetitive workflow and record its current handling. Include where the request enters, who reviews it, which approvals occur, and where the final record lands in AppFolio.</p>
+<p>For maintenance-heavy teams, AppFolio maintenance automation is often a practical starting point because requests connect tenant communication, vendor scheduling, owner approval, notices, and invoice entry. Acel Cortex works on top of AppFolio without migration, and its maintenance and inbox workflows show how AI can support those steps while your team retains approval authority. See <a href="https://www.acelcortex.ai/maintenance">Acel Cortex maintenance and inbox workflows</a>.</p>
+<h2>Which Appfolio AI workflows should you automate first?</h2>
+<p>Start with maintenance and inbox workflows because they reduce repetitive admin work while giving your team a clear way to test accuracy, speed, and approval controls.</p>
+<p>Use this order:</p>
+<ol><li><strong>Maintenance request triage.</strong> Route each email or request to the right property, unit, category, and priority. Require staff review before vendor scheduling begins.</li><li><strong>Vendor coordination.</strong> Gather scheduling details, send appointment requests, and track replies against the original request in AppFolio.</li><li><strong>Owner approvals.</strong> Set dollar thresholds and approval rules before an AI-assisted workflow sends anything for approval. Keep emergency procedures separate.</li><li><strong>Notices of entry.</strong> Prepare notices only after the team confirms the appointment. Record who approved the notice and when it was sent.</li><li><strong>Vendor invoice posting.</strong> Match the invoice to the work order and approved amount. Require a staff member to approve the posting to AppFolio.</li></ol>
+<p>Acel Cortex supports this sequence through maintenance and inbox automation. Its team approves every action before it happens, which gives operators a practical control to test.</p>
+<p>After these workflows run reliably, expand into accounting, leasing, and notices. Start with a workflow that has clear inputs, a predictable outcome, and a record your team can verify in AppFolio. If the team cannot review its decisions consistently, fix that process before adding more volume.</p>
+<h2>How can you add AI to AppFolio without migrating?</h2>
+<p>You can add AI to AppFolio without migrating by connecting an AI back-office layer to the software your team already uses.</p>
+<p>Acel Cortex supports this approach for Buildium, AppFolio, Rentvine, Rent Manager, and Yardi. Your portfolio, leases, tenant records, rent, and accounting stay in your existing system. The added layer handles communication and workflow steps around those records.</p>
+<h3>What changes during implementation</h3>
+<p>Acel Cortex goes live in 1 to 2 weeks on your existing property management software. Before rollout, prepare:</p>
+<ul><li>One representative maintenance workflow with sample emails, vendor requests, approval rules, and invoice examples.</li><li>A list of actions requiring staff review, including vendor booking, owner approval, notices of entry, and invoice posting.</li><li>Access requirements for AppFolio and any vendor or communication tools involved in the workflow.</li><li>Clear owners for testing accuracy, response time, and exceptions during the first weeks.</li></ul>
+<p>Run the new process on live requests while keeping a staff member responsible for each action. Compare the outcome with your current process and document missing information, duplicate messages, incorrect routing, and delays.</p>
+<h3>Keep approvals in place</h3>
+<p>Acel Cortex requires your team to approve every action before it happens. That control matters when the system is about to contact a tenant, schedule a vendor, request owner approval, send a notice, or post a bill.</p>
+<p>Start with a narrow workflow and define the approval checkpoints before increasing volume. If your team cannot see the request, approval, communication history, and final AppFolio record, correct that first. This approach lets you test productivity gains without replacing the system that holds your operating data.</p>
+<h2>What should the AI rollout checklist cover before deployment?</h2>
+<p>Before rollout, confirm that the workflow has controlled access, defined approvals, complete source records, clear vendor rules, compliant notices, accurate invoice matching, and a monitoring process.</p>
+<ol><li><strong>Permissions:</strong> Map each AppFolio role, vendor account, inbox, and communication channel. Grant only the access required for each workflow, and remove access when a role changes.</li></ol>
+<ol><li><strong>Approvals:</strong> List every action that needs staff review before sending or posting. Set dollar thresholds, required approvers, and a fallback path for urgent requests.</li></ol>
+<ol><li><strong>Source records:</strong> Verify that property, unit, tenant, lease, work order, and vendor details match AppFolio. Correct duplicates, missing fields, and outdated contact information first.</li></ol>
+<ol><li><strong>Vendor handling:</strong> Define how vendors are selected, scheduled, contacted, and updated. Record appointment confirmations and changes against the original request.</li></ol>
+<ol><li><strong>Notices:</strong> Check required notice content, delivery timing, recipient details, and approval steps. Preserve a record showing who approved and sent each notice.</li></ol>
+<ol><li><strong>Invoice posting:</strong> Match each invoice to the approved work order, vendor, service dates, and amount. Flag missing documentation, price changes, and duplicate bills for review.</li></ol>
+<ol><li><strong>Monitoring:</strong> Assign an owner for daily exception checks during rollout. Review misrouting, duplicate communication, missed approvals, posting errors, and unresolved requests at regular intervals.</li></ol>
+<h2>How do you compare AI property management options by cost and scope?</h2>
+<p>Compare options by the workflows covered, unit price, minimum monthly cost, and approval requirements before choosing a plan.</p>
+<p>It covers maintenance and accounts payable, including inbox sorting, vendor booking, owner approvals, notices of entry, and live AI agent support. See <a href="https://www.acelcortex.ai/pricing">Acel Cortex pricing</a> for the plan details.</p>
+<p>Use these criteria:</p>
+<ul><li><strong>Workflow scope:</strong> Confirm that the option covers the work you want to remove first. For maintenance-heavy teams, look for triage through invoice handling rather than a narrower tool.</li><li><strong>Unit pricing:</strong> Compare the per-unit rate with the work volume it handles. A low rate does not help if your team still enters invoices manually.</li><li><strong>Minimum cost:</strong> Calculate the monthly price at your actual unit count. Check the minimum against smaller portfolios, then compare the full amount with your current administrative cost.</li><li><strong>Support:</strong> Confirm whether live agent support is included and what response process applies.</li><li><strong>Control model:</strong> Check which actions require staff approval before the system books vendors, requests owner approval, sends notices, or posts invoices.</li></ul>
+<p>Use that example as a starting point, then confirm the final scope and approval process before deciding.</p>
+<h2>What is the next step for testing this property management AI tool?</h2>
+<p>The next step is to run one live maintenance request through a controlled test and compare the result with your current AppFolio process.</p>
+<p>Choose a request that includes several predictable steps, such as an email intake, vendor scheduling, owner approval, a notice of entry, and invoice posting. Keep the normal staff review in place.</p>
+<p>Use this test checklist:</p>
+<ul><li><strong>Accuracy:</strong> Confirm the property, unit, tenant, vendor, work order, and requested service match the source records.</li><li><strong>Traceability:</strong> Check that staff can find each approval, message, appointment, notice, and final invoice record.</li><li><strong>Exceptions:</strong> Review missing details, scheduling changes, delayed replies, duplicate messages, and invoices outside the approved scope.</li><li><strong>Efficiency:</strong> Record staff time spent before and after the test, including time spent correcting missing information.</li><li><strong>Outcome:</strong> Decide whether the workflow should remain limited, expand to more request types, or return to process refinement.</li></ul>
+<p>Acel Cortex goes live in 1 to 2 weeks on your existing property management software, with team approval before each action. A 30-minute call with an operator gives you a chance to map one live request against this checklist and identify where your team still needs control.</p>
+<p>If you would like help reviewing the Growth plan and its $4-per-unit pricing, see what it includes on the <a href="https://www.acelcortex.ai/pricing">Acel Cortex pricing page</a>.</p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="wordmark">acel<span>·</span>cortex</span>
+    <span>Acel Cortex Solutions · acelcortex.ai<a href="/blog">Blog</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span>
+  </div>
+</footer>
+
+<dialog id="book-dialog" aria-labelledby="dlg-title">
+  <div class="dlg-head"><h2 id="dlg-title">Book a 30-minute call with Ping</h2><button type="button" aria-label="Close" data-close>&times;</button></div>
+  <div class="scheduler" id="cal"><p class="cal-loading">Loading calendar</p></div>
+</dialog>
+
+<script>
+  // Lightweight YouTube embed: loads the player only when clicked
+  document.querySelectorAll('.yt').forEach(el => {
+    const play = () => {
+      el.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + el.dataset.id + '?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    };
+    el.addEventListener('click', play, { once: true });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } }, { once: true });
+  });
+  // "More videos" row: arrow buttons scroll one card at a time
+  document.querySelectorAll('.vids').forEach(v => {
+    const row = v.querySelector('.vrow');
+    v.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => {
+      const card = row.querySelector('.vcard'); const step = card ? card.offsetWidth + 14 : 254;
+      row.scrollBy({ left: step * Number(b.dataset.dir), behavior: 'smooth' });
+    }));
+  });
+  // Book buttons open the scheduler in place
+  const dlg = document.getElementById('book-dialog');
+  if (dlg && typeof dlg.showModal === 'function') {
+    const CAL = 'https://calendly.com/ping-acelcortex/30min?hide_gdpr_banner=1&background_color=fbfaf7&text_color=141414&primary_color=10846c';
+    let loaded = false;
+    const loadCal = () => {
+      if (loaded) return; loaded = true;
+      const sc = document.createElement('script');
+      sc.src = 'https://assets.calendly.com/assets/external/widget.js';
+      sc.onload = () => Calendly.initInlineWidget({ url: CAL, parentElement: document.getElementById('cal') });
+      document.head.appendChild(sc);
+    };
+    document.querySelectorAll('.js-book').forEach(a => a.addEventListener('click', e => { e.preventDefault(); dlg.showModal(); loadCal(); }));
+    dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  }
+</script>
+</body>
+</html>

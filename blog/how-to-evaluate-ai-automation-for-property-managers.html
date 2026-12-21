@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<meta property="og:site_name" content="Acel Cortex Solutions">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F2EC;--paper-2:#EEEAE2;--paper-3:#FBFAF7;--ink:#141414;--ink-soft:#2B2721;--green:#10846C;--green-soft:#4FB89C;--tint:#DCEDE7;--muted:#6B655B;--rule:#E3DED4;--sans:'Space Grotesk',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--mono:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule)}
+.top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between}
+.lockup{display:flex;align-items:center;gap:10px;text-decoration:none}
+.lockup svg{width:28px;height:28px}
+.wordmark{font-weight:500;font-size:20px;letter-spacing:-.04em}
+.wordmark span{color:var(--green)}
+.nav{display:flex;align-items:center;gap:22px}
+.nav .lnk{text-decoration:none;font-size:15px;color:var(--ink-soft)}
+.nav .lnk:hover{color:var(--green)}
+.btn{display:inline-block;text-decoration:none;cursor:pointer;border:0;background:var(--ink);color:var(--paper);font-weight:500;font-size:16px;padding:15px 28px;border-radius:999px;transition:opacity 150ms var(--ease)}
+.btn:hover{opacity:.88}
+.btn-sm{font-size:14px;padding:10px 18px}
+@media(max-width:720px){.nav .lnk{display:none}}
+.draft-bar{background:#B7832A;color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-align:center;padding:8px}
+article{max-width:720px;margin:0 auto;padding:48px 24px 40px}
+.crumb{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.crumb:hover{color:var(--green)}
+h1{font-weight:600;font-size:clamp(30px,4.4vw,44px);letter-spacing:-.035em;line-height:1.1;margin:14px 0 18px}
+.byline{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);margin-bottom:28px}
+.byline img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid var(--rule)}
+.byline b{color:var(--ink);font-weight:500}
+.answer{background:var(--paper-3);border:1px solid var(--rule);border-left:3px solid var(--green);border-radius:10px;padding:18px 22px;margin:0 0 28px}
+.answer .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+.answer p{font-size:17px;line-height:1.6;color:var(--ink-soft)}
+.yt{position:relative;aspect-ratio:16/9;background:var(--ink);border-radius:12px;overflow:hidden;margin:0 0 10px;cursor:pointer}
+.yt img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.yt button{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;border:0;background:var(--green);cursor:pointer;display:grid;place-items:center}
+.yt button svg{width:28px;height:28px;margin-left:4px}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-cap{font-size:14px;color:var(--muted);margin-bottom:36px}
+.yt-cap a{color:var(--green)}
+.body h2{font-size:28px;font-weight:600;letter-spacing:-.025em;line-height:1.2;margin:44px 0 14px}
+.body h3{font-size:21px;font-weight:600;letter-spacing:-.015em;line-height:1.3;margin:30px 0 10px}
+.body p{margin:0 0 18px;color:var(--ink-soft)}
+.body ul,.body ol{margin:0 0 20px 24px;color:var(--ink-soft)}
+.body li{margin:0 0 8px}
+.body blockquote{border-left:3px solid var(--green);padding:4px 0 4px 18px;margin:0 0 20px;font-size:20px;line-height:1.5;color:var(--ink)}
+.body a{color:var(--green)}
+.body figure{margin:28px 0}
+.body figure img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--rule)}
+.body figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.body .tbl{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px;display:block;overflow-x:auto}
+.body .tbl th,.body .tbl td{border:1px solid var(--rule);padding:10px 12px;text-align:left;vertical-align:top}
+.body .tbl th{background:rgba(0,0,0,.04);font-weight:600}
+.body strong{color:var(--ink);font-weight:600}
+.faq{margin-top:48px;border-top:1px solid var(--rule);padding-top:8px}
+.faq h2{font-size:28px;font-weight:600;letter-spacing:-.025em;margin:28px 0 8px}
+.faq details{border-bottom:1px solid var(--rule);padding:16px 0}
+.faq summary{cursor:pointer;font-size:18px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--green);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:10px 0 0;color:var(--ink-soft)}
+.cta{margin:48px 0 0;background:var(--ink);color:var(--paper);border-radius:14px;padding:32px 28px}
+.cta h2{font-size:26px;font-weight:600;letter-spacing:-.025em;line-height:1.2;margin:0 0 10px}
+.cta p{color:#CFC8BC;margin:0 0 20px;font-size:17px}
+.cta .btn{background:var(--green);color:#fff}
+.cta small{display:block;margin-top:16px;font-size:14px;color:#A39C90}
+.cta small a{color:var(--green-soft)}
+.related{margin-top:40px}
+.related .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.related a{display:block;padding:12px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-weight:500}
+.related a:hover{color:var(--green)}
+.vids{margin-top:44px}
+.vids-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.vids-head h2{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.vids-head a{font-size:14px;color:var(--green);text-decoration:none;white-space:nowrap}
+.vids-nav{display:flex;gap:8px}
+.vids-nav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--rule);background:var(--paper-3);cursor:pointer;font-size:18px;color:var(--ink)}
+.vids-nav button:hover{border-color:var(--green);color:var(--green)}
+.vrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:10px;scrollbar-width:thin}
+.vcard{flex:0 0 240px;scroll-snap-align:start;text-decoration:none;color:var(--ink)}
+.vcard .th{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--ink)}
+.vcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s var(--ease)}
+.vcard:hover img{transform:scale(1.04)}
+.vcard .th span{position:absolute;right:8px;bottom:8px;background:rgba(20,20,20,.8);color:#fff;font-size:11px;font-family:var(--mono);letter-spacing:.08em;padding:3px 7px;border-radius:4px}
+.vcard b{display:block;font-size:15px;font-weight:500;line-height:1.35;margin-top:8px}
+.vcard:hover b{color:var(--green)}
+@media(max-width:600px){.vcard{flex-basis:72%}.vids-nav{display:none}}
+footer{background:var(--ink);color:#A39C90;padding:36px 0;font-size:14px;margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer .wordmark{color:var(--paper);font-size:18px}
+footer .wordmark span{color:var(--green-soft)}
+footer a{color:inherit;text-decoration:none;margin-left:18px}
+footer a:hover{text-decoration:underline}
+dialog{border:0;padding:0;margin:auto;width:min(760px,calc(100% - 24px));max-height:calc(100svh - 24px);background:var(--paper-3);color:var(--ink);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.18)}
+dialog::backdrop{background:rgba(20,20,20,.55)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--rule)}
+.dlg-head h2{font-size:20px;font-weight:600;letter-spacing:-.025em}
+.dlg-head button{background:none;border:0;font-size:28px;cursor:pointer;color:var(--muted)}
+.scheduler{position:relative;height:calc(100svh - 100px);max-height:700px}
+.cal-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:15px}
+.scheduler iframe{position:relative;z-index:1}
+</style>
+<title>How to Evaluate AI Automation for Property Managers | Acel Cortex</title>
+<meta name="description" content="Learn how to evaluate ai automation for property managers using workflow fit, PMS compatibility, controls, implementation, and total operating requirements.">
+<link rel="canonical" href="https://acelcortex.ai/blog/how-to-evaluate-ai-automation-for-property-managers.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Evaluate AI Automation for Property Managers">
+<meta property="og:url" content="https://acelcortex.ai/blog/how-to-evaluate-ai-automation-for-property-managers.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Evaluate AI Automation for Property Managers","datePublished":"2026-12-21T15:11:02Z","description":"Learn how to evaluate ai automation for property managers using workflow fit, PMS compatibility, controls, implementation, and total operating requirements.","mainEntityOfPage":"https://acelcortex.ai/blog/how-to-evaluate-ai-automation-for-property-managers.html","publisher":{"@type":"Organization","name":"Acel Cortex"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="lockup" href="/" aria-label="Acel Cortex home"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="32" fill="none" stroke="#141414" stroke-width="3"/><circle cx="40" cy="40" r="18" fill="none" stroke="#141414" stroke-width="2.5" opacity="0.3"/><circle cx="40" cy="40" r="6" fill="#141414"/><circle cx="66.2" cy="21.6" r="8" fill="#10846C"/></svg><span class="wordmark">acel<span>·</span>cortex</span></a>
+    <nav class="nav">
+      <a class="lnk" href="/maintenance">How it works</a>
+      <a class="lnk" href="/pricing">Pricing</a>
+      <a class="lnk" href="/blog">Blog</a>
+      <a class="lnk" href="/faq">FAQ</a>
+      <a class="btn btn-sm js-book" href="https://calendly.com/ping-acelcortex/30min">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article class="buzzybeacon-article">
+<h1>How to Evaluate AI Automation for Property Managers</h1>
+<p><time datetime="2026-12-21">21 December 2026</time></p>
+<p>AI automation for property managers is easiest to evaluate as a set of controlled workflows, not as a promise of an unattended back office. The right choice should reduce repetitive work while keeping your team in control of maintenance, communications, and money movement.</p>
+<p>Start with the tasks your administrators handle every week, confirm that the tool fits your existing PMS, and test how it handles approvals and exceptions. Those checks matter more than a broad feature list.</p>
+<h2>How should a property management company evaluate AI automation for property managers?</h2>
+<p>Evaluate AI automation for property managers by testing whether it removes defined work without creating new review, communication, or reconciliation burdens.</p>
+<ol><li><strong>Measure the current workload.</strong> Count how many maintenance requests, tenant emails, vendor follow-ups, owner approvals, notices, and invoice entries your team handles each week. Separate high-volume tasks from exceptions that need judgment. A useful pilot addresses a known bottleneck rather than a vague promise to automate the back office.</li></ol>
+<ol><li><strong>Define workflow boundaries.</strong> Write down what the system should receive, decide, send, record, and escalate. For maintenance, specify whether it covers intake, triage, vendor scheduling, entry notices, owner approval, and invoice posting. Leave sensitive judgment calls and unclear situations with your team.</li></ol>
+<ol><li><strong>Set approval requirements.</strong> Test every action the tool wants to take. Confirm which steps require staff approval and whether the team can review the underlying request, proposed action, recipient, amount, and supporting details before approval. A tool that handles routine work but makes approvals harder to review is not reducing the right burden.</li></ol>
+<ol><li><strong>Verify PMS compatibility.</strong> Ask whether the automation works on top of your existing property management software without migration. Test how records, contact details, dates, amounts, and invoice status move between the two systems. A mismatch can create duplicate entries or leave staff copying information back into the PMS.</li></ol>
+<ol><li><strong>Check implementation effort.</strong> Request a written onboarding plan covering data access, configuration, staff training, testing, and launch support. The evaluation should show who will complete each task and how long implementation is expected to take. If the vendor gives only a general timeline, ask for named milestones and acceptance criteria.</li></ol>
+<ol><li><strong>Calculate the operating cost.</strong> Compare subscription fees with the staff time required for setup, monitoring, approvals, corrections, and vendor coordination. Review which services are included, which usage charges are separate, and whether contract terms change as your portfolio grows. Use your own workload counts and approved hourly costs rather than an unverified savings estimate.</li></ol>
+<h2>Which workflows should be tested first?</h2>
+<p>Test high-volume, rule-based workflows first, then add workflows where judgment or financial risk is higher.</p>
+<p>Rank each workflow by four criteria:</p>
+<ul><li><strong>Volume:</strong> How many requests, messages, bills, applications, or notices does the team handle each week?</li><li><strong>Rule clarity:</strong> Can a staff member explain the normal next step and identify an exception?</li><li><strong>Risk:</strong> What happens if the workflow chooses the wrong vendor, delays a response, misses a notice, or posts an incorrect invoice?</li><li><strong>Verification:</strong> Can your team confirm the outcome using records in your PMS?</li></ul>
+<p>A practical first test covers maintenance and inbox work:</p>
+<ol><li><strong>Maintenance triage:</strong> Route requests by property, trade, urgency, and lease context. Check whether the system sends a complete request for review without losing tenant details.</li><li><strong>Vendor coordination:</strong> Collect availability, confirm the appointment, and record the outcome. Test missing vendor responses and tenant rescheduling.</li><li><strong>Entry notices:</strong> Draft the notice from the approved facts, then require staff approval before sending. Compare dates, recipients, and entry details with your process.</li><li><strong>Invoice posting:</strong> Match the invoice to the approved work order and existing PMS record. Flag missing approval codes, duplicate bills, and unusual amounts.</li><li><strong>Tenant inbox:</strong> Sort routine questions and draft responses for approval. Keep urgent safety issues, disputed charges, and sensitive requests with staff.</li></ol>
+<p>Accounts payable, leasing, and notices usually come later because each adds higher-risk decisions or deadline tracking. Before testing any workflow, write the normal path, list the exceptions, and define the evidence staff need before approval. That checklist gives AI automation for property managers a clear pass or fail standard.</p>
+<p>To evaluate automated maintenance coordination, review the <a href="https://www.acelcortex.ai/maintenance">maintenance workflow page</a>. For a broader view of AI accounts payable for property management, compare the tested controls with the <a href="https://www.acelcortex.ai/">accounting workflow page</a>.</p>
+<h2>What should PMS compatibility include?</h2>
+<p>PMS compatibility means the AI can complete required handoffs on top of your existing property management system without migration, duplicate records, or manual re-entry.</p>
+<h3>Compatibility checklist</h3>
+<p>Verify each requirement with a sample record from your own portfolio:</p>
+<ul><li><strong>Native system coverage:</strong> Confirm support for your exact PMS and version. A logo on a website does not prove that required actions work.</li><li><strong>Bidirectional updates:</strong> Test whether requests, contact details, schedules, approvals, notes, and invoice status remain consistent across both systems.</li><li><strong>Persistent record matching:</strong> Give the system a work order, tenant, vendor, and property with realistic details. Check that it selects the correct existing records instead of creating parallel entries.</li><li><strong>Invoice handoff:</strong> Test the full path from vendor invoice to posted bill. Confirm approval status, amount, invoice number, property, and work-order references survive the handoff.</li><li><strong>Attachment and date handling:</strong> Check that entry notices, invoices, photos, and service histories attach to the right property or request. Verify scheduled dates do not shift.</li><li><strong>Exception visibility:</strong> Test missing invoices, conflicting dates, duplicate bills, unavailable vendors, and ambiguous requests. Each exception should reach staff with enough context to decide what happens next.</li><li><strong>Failure recovery:</strong> Disconnect or postpone a step during the test. Confirm the workflow stops, preserves prior work, and identifies what still needs approval.</li><li><strong>Permissions and access:</strong> Confirm each staff member sees only the records and approval actions allowed by their role.</li></ul>
+<p>A practical acceptance test uses one complete maintenance request, from tenant intake through invoice posting. Run it twice: once with clean records and once with an exception. Require a clean pass without duplicate entries before expanding the workflow.</p>
+<p>This checklist helps you compare PMS-integrated AI automation using evidence from your operation. It also supports any evaluation of <a href="https://www.acelcortex.ai/">Acel Cortex’s property management platform</a> without relying on a general compatibility claim.</p>
+<h2>What approval and audit controls matter?</h2>
+<p>Approval and audit controls determine how AI automation for property managers handles decisions, deadlines, and financial records without losing staff oversight. When comparing vendors, test the workflow with a vendor schedule, owner approval, entry notice, invoice, exception, and human review request.</p>
+<ul><li><strong>Vendor scheduling:</strong> Require staff approval before sending appointment requests. The review should show vendor, property, work order, appointment window, and tenant contact.</li><li><strong>Owner approvals:</strong> Define spending thresholds, required evidence, approver identity, and timeout rules. Record the decision, amount, approver, and supporting documents.</li><li><strong>Notices of entry:</strong> Require approval before sending. Verify recipient, property, date, entry window, and source details against the approved record.</li><li><strong>Invoice posting:</strong> Require approval before creating a bill. Match the vendor, amount, invoice number, property, work order, and approval status with the PMS.</li><li><strong>Exceptions:</strong> Route urgent safety issues, disputed charges, missing documents, unusual amounts, and conflicting dates to named staff. Preserve the original request and attempted action.</li><li><strong>Human review:</strong> Show staff the proposed action, source records, missing information, and reason for escalation. Let reviewers approve, reject, edit, or reassign the item.</li><li><strong>Audit trail:</strong> Retain who approved or changed each action, when it occurred, and the record affected. Support searching by property, vendor, request, or invoice.</li></ul>
+<p>A practical test is to interrupt one workflow after draft creation and before approval. The system should stop, preserve the draft, identify the pending decision, and prevent any external message or PMS entry.</p>
+<p>Ask each vendor to demonstrate these controls during a workflow review. This gives your team a consistent way to choose AI property management software based on operational evidence. See how <a href="https://www.acelcortex.ai/maintenance">Acel Cortex’s maintenance workflow</a> handles these review points.</p>
+<h2>What should the next step be?</h2>
+<p>The next step is to map one workflow, test it against your operating rules, and review the evidence before expanding.</p>
+<p>Choose a workflow with a clear start, finish, and owner. Maintenance intake or tenant inbox triage often gives you a contained test. Define what the team handles now, including response times, approval points, exceptions, and the record left in your PMS.</p>
+<p>Use a controlled pilot with representative requests:</p>
+<ul><li>Include routine work and at least one exception, such as a missing approval or conflicting date.</li><li>Compare each proposed action with the outcome your team would expect.</li><li>Record every handoff between the AI, staff, vendors, owners, tenants, and PMS.</li><li>Review duplicate entries, missed details, unclear escalations, and manual workarounds.</li><li>Decide whether the workflow meets your acceptance criteria before adding another task.</li></ul>
+<p>Set a clear review point with the operations lead and the person responsible for the PMS records. Decide together whether to expand, adjust the workflow, or stop the test. Expansion should follow evidence from the existing test, not a general promise about what the platform might handle.</p>
+<p>For companies evaluating AI automation for property managers, this approach creates a fair comparison based on real operating work. It also gives staff a practical way to judge the product before their daily process changes.</p>
+<p>If you would like a hand mapping your first workflow, Acel Cortex can walk you through the review with an operator.</p>
+<p>Learn more about <a href="https://www.acelcortex.ai/pricing">Growth</a>.</p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="wordmark">acel<span>·</span>cortex</span>
+    <span>Acel Cortex Solutions · acelcortex.ai<a href="/blog">Blog</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span>
+  </div>
+</footer>
+
+<dialog id="book-dialog" aria-labelledby="dlg-title">
+  <div class="dlg-head"><h2 id="dlg-title">Book a 30-minute call with Ping</h2><button type="button" aria-label="Close" data-close>&times;</button></div>
+  <div class="scheduler" id="cal"><p class="cal-loading">Loading calendar</p></div>
+</dialog>
+
+<script>
+  // Lightweight YouTube embed: loads the player only when clicked
+  document.querySelectorAll('.yt').forEach(el => {
+    const play = () => {
+      el.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + el.dataset.id + '?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    };
+    el.addEventListener('click', play, { once: true });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } }, { once: true });
+  });
+  // "More videos" row: arrow buttons scroll one card at a time
+  document.querySelectorAll('.vids').forEach(v => {
+    const row = v.querySelector('.vrow');
+    v.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => {
+      const card = row.querySelector('.vcard'); const step = card ? card.offsetWidth + 14 : 254;
+      row.scrollBy({ left: step * Number(b.dataset.dir), behavior: 'smooth' });
+    }));
+  });
+  // Book buttons open the scheduler in place
+  const dlg = document.getElementById('book-dialog');
+  if (dlg && typeof dlg.showModal === 'function') {
+    const CAL = 'https://calendly.com/ping-acelcortex/30min?hide_gdpr_banner=1&background_color=fbfaf7&text_color=141414&primary_color=10846c';
+    let loaded = false;
+    const loadCal = () => {
+      if (loaded) return; loaded = true;
+      const sc = document.createElement('script');
+      sc.src = 'https://assets.calendly.com/assets/external/widget.js';
+      sc.onload = () => Calendly.initInlineWidget({ url: CAL, parentElement: document.getElementById('cal') });
+      document.head.appendChild(sc);
+    };
+    document.querySelectorAll('.js-book').forEach(a => a.addEventListener('click', e => { e.preventDefault(); dlg.showModal(); loadCal(); }));
+    dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  }
+</script>
+</body>
+</html>

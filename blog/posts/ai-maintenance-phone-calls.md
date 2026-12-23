@@ -10,7 +10,7 @@ cluster: Property Management Operations
 status: published
 publish_on: 2026-11-18
 date: 2026-11-18
-updated: 2026-11-24
+updated: 2026-12-23
 cta_headline: Want AI answering your maintenance line?
 cta_text: Acel Cortex is built and run inside our own 800-unit company first. Book a call and I will walk you through how maintenance calls, diagnosis and vendor dispatch work, with your team approving every step.
 ---
@@ -82,6 +82,7 @@ Then imagine every call handled this way. The information is gathered, the tenan
 ## More call scenarios
 
 - [No hot water, then a gas smell: how the AI troubleshoots a water heater and handles a gas emergency](/blog/no-hot-water-tenant-call)
+- [An angry tenant with a fridge that stopped cooling: how the AI calms the caller down, and how one fix to the guide solved the next call](/blog/angry-tenant-maintenance-call)
 
 ## FAQ
 

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<meta property="og:site_name" content="Acel Cortex Solutions">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F2EC;--paper-2:#EEEAE2;--paper-3:#FBFAF7;--ink:#141414;--ink-soft:#2B2721;--green:#10846C;--green-soft:#4FB89C;--tint:#DCEDE7;--muted:#6B655B;--rule:#E3DED4;--sans:'Space Grotesk',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--mono:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule)}
+.top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between}
+.lockup{display:flex;align-items:center;gap:10px;text-decoration:none}
+.lockup svg{width:28px;height:28px}
+.wordmark{font-weight:500;font-size:20px;letter-spacing:-.04em}
+.wordmark span{color:var(--green)}
+.nav{display:flex;align-items:center;gap:22px}
+.nav .lnk{text-decoration:none;font-size:15px;color:var(--ink-soft)}
+.nav .lnk:hover{color:var(--green)}
+.btn{display:inline-block;text-decoration:none;cursor:pointer;border:0;background:var(--ink);color:var(--paper);font-weight:500;font-size:16px;padding:15px 28px;border-radius:999px;transition:opacity 150ms var(--ease)}
+.btn:hover{opacity:.88}
+.btn-sm{font-size:14px;padding:10px 18px}
+@media(max-width:720px){.nav .lnk{display:none}}
+.draft-bar{background:#B7832A;color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-align:center;padding:8px}
+article{max-width:720px;margin:0 auto;padding:48px 24px 40px}
+.crumb{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.crumb:hover{color:var(--green)}
+h1{font-weight:600;font-size:clamp(30px,4.4vw,44px);letter-spacing:-.035em;line-height:1.1;margin:14px 0 18px}
+.byline{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);margin-bottom:28px}
+.byline img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid var(--rule)}
+.byline b{color:var(--ink);font-weight:500}
+.answer{background:var(--paper-3);border:1px solid var(--rule);border-left:3px solid var(--green);border-radius:10px;padding:18px 22px;margin:0 0 28px}
+.answer .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+.answer p{font-size:17px;line-height:1.6;color:var(--ink-soft)}
+.yt{position:relative;aspect-ratio:16/9;background:var(--ink);border-radius:12px;overflow:hidden;margin:0 0 10px;cursor:pointer}
+.yt img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.yt button{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;border:0;background:var(--green);cursor:pointer;display:grid;place-items:center}
+.yt button svg{width:28px;height:28px;margin-left:4px}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-cap{font-size:14px;color:var(--muted);margin-bottom:36px}
+.yt-cap a{color:var(--green)}
+.body h2{font-size:28px;font-weight:600;letter-spacing:-.025em;line-height:1.2;margin:44px 0 14px}
+.body h3{font-size:21px;font-weight:600;letter-spacing:-.015em;line-height:1.3;margin:30px 0 10px}
+.body p{margin:0 0 18px;color:var(--ink-soft)}
+.body ul,.body ol{margin:0 0 20px 24px;color:var(--ink-soft)}
+.body li{margin:0 0 8px}
+.body blockquote{border-left:3px solid var(--green);padding:4px 0 4px 18px;margin:0 0 20px;font-size:20px;line-height:1.5;color:var(--ink)}
+.body a{color:var(--green)}
+.body figure{margin:28px 0}
+.body figure img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--rule)}
+.body figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.body .tbl{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px;display:block;overflow-x:auto}
+.body .tbl th,.body .tbl td{border:1px solid var(--rule);padding:10px 12px;text-align:left;vertical-align:top}
+.body .tbl th{background:rgba(0,0,0,.04);font-weight:600}
+.body strong{color:var(--ink);font-weight:600}
+.faq{margin-top:48px;border-top:1px solid var(--rule);padding-top:8px}
+.faq h2{font-size:28px;font-weight:600;letter-spacing:-.025em;margin:28px 0 8px}
+.faq details{border-bottom:1px solid var(--rule);padding:16px 0}
+.faq summary{cursor:pointer;font-size:18px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--green);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:10px 0 0;color:var(--ink-soft)}
+.cta{margin:48px 0 0;background:var(--ink);color:var(--paper);border-radius:14px;padding:32px 28px}
+.cta h2{font-size:26px;font-weight:600;letter-spacing:-.025em;line-height:1.2;margin:0 0 10px}
+.cta p{color:#CFC8BC;margin:0 0 20px;font-size:17px}
+.cta .btn{background:var(--green);color:#fff}
+.cta small{display:block;margin-top:16px;font-size:14px;color:#A39C90}
+.cta small a{color:var(--green-soft)}
+.related{margin-top:40px}
+.related .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.related a{display:block;padding:12px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-weight:500}
+.related a:hover{color:var(--green)}
+.vids{margin-top:44px}
+.vids-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.vids-head h2{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.vids-head a{font-size:14px;color:var(--green);text-decoration:none;white-space:nowrap}
+.vids-nav{display:flex;gap:8px}
+.vids-nav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--rule);background:var(--paper-3);cursor:pointer;font-size:18px;color:var(--ink)}
+.vids-nav button:hover{border-color:var(--green);color:var(--green)}
+.vrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:10px;scrollbar-width:thin}
+.vcard{flex:0 0 240px;scroll-snap-align:start;text-decoration:none;color:var(--ink)}
+.vcard .th{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--ink)}
+.vcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s var(--ease)}
+.vcard:hover img{transform:scale(1.04)}
+.vcard .th span{position:absolute;right:8px;bottom:8px;background:rgba(20,20,20,.8);color:#fff;font-size:11px;font-family:var(--mono);letter-spacing:.08em;padding:3px 7px;border-radius:4px}
+.vcard b{display:block;font-size:15px;font-weight:500;line-height:1.35;margin-top:8px}
+.vcard:hover b{color:var(--green)}
+@media(max-width:600px){.vcard{flex-basis:72%}.vids-nav{display:none}}
+footer{background:var(--ink);color:#A39C90;padding:36px 0;font-size:14px;margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer .wordmark{color:var(--paper);font-size:18px}
+footer .wordmark span{color:var(--green-soft)}
+footer a{color:inherit;text-decoration:none;margin-left:18px}
+footer a:hover{text-decoration:underline}
+dialog{border:0;padding:0;margin:auto;width:min(760px,calc(100% - 24px));max-height:calc(100svh - 24px);background:var(--paper-3);color:var(--ink);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.18)}
+dialog::backdrop{background:rgba(20,20,20,.55)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--rule)}
+.dlg-head h2{font-size:20px;font-weight:600;letter-spacing:-.025em}
+.dlg-head button{background:none;border:0;font-size:28px;cursor:pointer;color:var(--muted)}
+.scheduler{position:relative;height:calc(100svh - 100px);max-height:700px}
+.cal-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:15px}
+.scheduler iframe{position:relative;z-index:1}
+</style>
+
+<title>How to Evaluate AI for Property Management Operations | Acel Cortex</title>
+<meta name="description" content="Learn how to evaluate ai for property management, compare workflow fit and controls, estimate costs, and choose a practical rollout.">
+<link rel="canonical" href="https://acelcortex.ai/blog/how-to-evaluate-ai-for-property-management-operations.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Evaluate AI for Property Management Operations">
+<meta property="og:url" content="https://acelcortex.ai/blog/how-to-evaluate-ai-for-property-management-operations.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Evaluate AI for Property Management Operations","datePublished":"2026-12-27T14:01:55Z","description":"Learn how to evaluate ai for property management, compare workflow fit and controls, estimate costs, and choose a practical rollout.","mainEntityOfPage":"https://acelcortex.ai/blog/how-to-evaluate-ai-for-property-management-operations.html","publisher":{"@type":"Organization","name":"Acel Cortex"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="lockup" href="/" aria-label="Acel Cortex home"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="32" fill="none" stroke="#141414" stroke-width="3"/><circle cx="40" cy="40" r="18" fill="none" stroke="#141414" stroke-width="2.5" opacity="0.3"/><circle cx="40" cy="40" r="6" fill="#141414"/><circle cx="66.2" cy="21.6" r="8" fill="#10846C"/></svg><span class="wordmark">acel<span>·</span>cortex</span></a>
+    <nav class="nav">
+      <a class="lnk" href="/maintenance">How it works</a>
+      <a class="lnk" href="/pricing">Pricing</a>
+      <a class="lnk" href="/blog">Blog</a>
+      <a class="lnk" href="/faq">FAQ</a>
+      <a class="btn btn-sm js-book" href="https://calendly.com/ping-acelcortex/30min">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article class="buzzybeacon-article">
+<h1>How to Evaluate AI for Property Management Operations</h1>
+<p><time datetime="2026-12-27">27 December 2026</time></p>
+<p>AI for property management is most useful when it reduces defined back-office work. People should remain responsible for judgment, approvals, and exceptions. The right evaluation starts with your workflows, existing PMS, approval rules, and measurable workload, not a generic feature list.</p>
+<p>For US residential property managers, the practical question is where AI fits and what it should cost. Managers must also judge a rollout without disrupting daily operations. This guide gives you a workflow-based method for comparing tools and choosing a first use case.</p>
+<h2>How should you evaluate AI for property management?</h2>
+<p>Evaluate AI for property management by testing one bounded workflow against clear workload, control, and compatibility criteria.</p>
+<p>Start with a workflow your team already understands. Maintenance triage is a practical first test because it includes sorting requests, scheduling vendors, collecting owner approvals, sending notices of entry, and posting invoices. Count the time staff spend on those steps, the number of handoffs, and how often a request stalls. Compare those results after the pilot rather than judging the tool by a demo.</p>
+<p>Then test the system the way your team works. Run the workflow on your existing PMS and record what changes for each party involved: the tenant waiting on a reply, the vendor waiting on a schedule, the owner waiting on an approval, and the coordinator entering the invoice afterward. Watch where context gets dropped, because a tool that sends a message without the attached details simply moves the retyping downstream. Acel Cortex also requires team approval before each action, which gives your staff a defined role in judgment and exceptions.</p>
+<p>Judge accuracy at the point where work moves between systems. Review whether requests reach the right property, vendors receive the right details, approvals are recorded, and vendor invoices reach your PMS correctly. Include missing information, conflicting dates, urgent repairs, and requests that need judgment. These cases show more than clean examples.</p>
+<p>Compare the operating model, not just AI features, including maintenance coordination, accounts payable processing, maintenance triage, and live AI agent support. This operating model may suit property management companies starting with maintenance and accounts payable.</p>
+<p>Finally, define what happens when the tool gets something wrong. Your team needs a visible approval step, an understandable correction path, and records that support accountability. AI should remove routine handling while leaving authority with people responsible for the property, tenant, owner, and vendor.</p>
+<p><a href="https://www.gao.gov/products/gao-25-107196">AI and other digital property technologies are used in rental housing for advertising, touring, leasing, and financial management</a>, which means a tool aimed at one defined workflow is easier to measure than a broad claim that AI can improve every part of property management software.</p>
+<h2>Where should property management teams start with AI?</h2>
+<p>Start by measuring candidate workflows over one normal operating period. Count requests, staff hours, incomplete submissions, manual transfers, and approval delays. Prioritize the workflow with the highest combination of volume, repeatable steps, and an outcome staff can verify. A workflow that repeats the same steps on every request gives you a clearer pilot when each completed request can be checked against records the business already keeps. A workflow whose outcome depends on conditions that change case by case is less suitable.</p>
+<h3>Why maintenance comes first</h3>
+<p>To find the biggest operational gain, time each transition separately and record what information accompanies it. For example, if a coordinator spends three hours each day copying request details, chasing missing approvals, and checking invoices against work orders, those three tasks identify the pilot’s scope more clearly than a general AI feature list.</p>
+<p>Limit the first test to steps with documented inputs and a verifiable result. Routing a request by property and service type, collecting a required approval, scheduling a selected vendor, and transferring an approved invoice to the PMS can each be scored for completion and correction.</p>
+<p>Keep choices such as vendor selection, urgent-repair handling, disputed charges, and owner approval with staff. They require property-specific knowledge rather than routine transcription. Acel Cortex’s maintenance work covers sorting the inbox, booking vendors, collecting owner approvals, sending notices of entry, and posting the vendor invoice to the PMS. This makes it suitable for teams testing that connected workflow rather than isolated message drafting.</p>
+<h3>What to start with instead</h3>
+<p>Use three screening tests before selecting a workflow:</p>
+<ul><li>Whether each input is available.</li><li>Whether a staff member can identify the correct outcome.</li><li>Whether the system can preserve a record of the action.</li></ul>
+<p>Rent roll posting may require reconciliation across the ledger and owner statements. Lease abstraction may depend on document interpretation and review, while screening requires a separate fair-housing evaluation. The <a href="https://archives.hud.gov/news/2024/pr24-098.cfm">U.S. Department of Housing and Urban Development</a> states that fair-housing requirements apply when AI or algorithms perform tenant screening or housing advertising. Property managers using third-party AI screening must give every applicant an equal opportunity to be evaluated on merit.</p>
+<p>Test the selected workflow against a written sample of routine, incomplete, conflicting, and judgment-dependent cases. Score each result for routing accuracy, missing information, unauthorized actions, and staff corrections. The same scorecard exposes whether a tool merely shifts work to coordinators.</p>
+<h3>Two weeks, not two quarters</h3>
+<p>Pick a scope you can measure over a period appropriate to the workflow and its approval cycle. If your team handles 300 maintenance requests a month, record how many arrive with a vendor date and approval status attached. Then track staff hours spent on vendor follow-up, invoice entry, and correction work.</p>
+<p>Compare the pilot with a similar baseline period and adjust for changes in request volume. A reduction in hours alongside stable or lower error rates, comparable throughput, and no increase in unresolved requests shows the tool’s contribution.</p>
+<p>Staff should approve vendor selection, owner approvals, tenant notices, and exceptions, while the system may prepare routine records and notifications.</p>
+<p>Expand a task’s autonomy only after a defined review shows that it completes accurate work across comparable periods, exceptions remain visible, and staff corrections do not increase. This produces both a workload number and a written record of where judgment stayed with your team.</p>
+<p>If your current system is Buildium, AppFolio, Rentvine, Rent Manager, or Yardi, test whether the tool can read and update the records already held there without requiring a separate migration.</p>
+<p>PMS compatibility is a decisive choice for teams that want to change one workflow quickly. A tool that connects to the current system can justify itself by reducing work inside existing approvals and records. A tool that requires record conversion adds implementation and verification before it delivers that reduction.</p>
+<h3>Where the options sit</h3>
+<p>Acel Cortex fits companies starting with maintenance and accounts payable. Compare it against what a general inbox assistant would charge for the same work, and against what your own staff cost per hour to do it. The tool has to remove hours rather than just move them.</p>
+<p>The practical target is a completed operational record, not a drafted response: the request should be associated with the correct property, vendor, approval, and invoice. Measure the staff time remaining after that work, the correction rate, and the share of actions that still require authorized employees to decide.</p>
+<h2>What should you compare before choosing a tool?</h2>
+<p>Compare tools on workflow fit, total cost, control, and rollout—not on AI features alone.</p>
+<p><strong>Workflow fit:</strong> Map the tool against the full path from request to completion. A maintenance system should cover intake, triage, vendor scheduling, owner approval, notices of entry, and invoice posting. For teams using Buildium, AppFolio, Rentvine, Rent Manager, or Yardi, confirm the tool works with the current PMS rather than requiring records to be moved.</p>
+<p><strong>Total cost:</strong> Compare subscription fees, implementation work, integration expenses, and staff time. A lower monthly price can still cost more if coordinators must clean up inaccurate requests or re-enter invoices. Compare the tool’s total cost with the staff time it can remove from the same completed workflow.</p>
+<p><strong>Control:</strong> Configure a test so the tool must obtain an employee’s approval before it selects a vendor, commits spending, sends a tenant notice, or routes an invoice. Then change one input—such as the property, request type, amount, or urgency—and confirm that the tool follows the corresponding rule. Preserve an approval record showing who authorized the action, what the system changed, and when it occurred so a coordinator can reconstruct the decision later.</p>
+<p><strong>Rollout:</strong> Give each workflow a defined pilot period, baseline workload, and success measure. A limited test should reveal whether the tool handles messy work and your team can correct mistakes without slowing routine operations.</p>
+<h3>Compare the boundaries too</h3>
+<p>Tenant screening and housing advertising involve different operational tests. For screening, ask whether every applicant receives the same evaluation process, whether the outcome can be reviewed against documented criteria, and whether the tool’s vendors comply with the Fair Housing Act. For advertising, test whether the system can deliver or target listings without unlawfully withholding housing opportunities based on protected characteristics; federal fair-housing requirements apply when AI or algorithms perform housing advertising (<a href="https://archives.hud.gov/news/2024/pr24-098.cfm">U.S. Department of Housing and Urban Development</a>).</p>
+<p>For everyday back-office work, the practical comparison comes down to this: does the tool finish a defined workflow inside your current systems, at a cost the removed staff time can justify, while keeping approvals and exceptions with your team? A rollout that fails on one of those points is harder to justify than one that simply performs more visible tasks.</p>
+<h2>What should a practical rollout look like?</h2>
+<h3>The rollout sequence</h3>
+<p><strong>Step 1 — Set the pilot window and freeze the rule set.</strong> Choose a period that includes a normal share of routine and messy requests for the candidate workflow, and write down the approval rules the tool must follow before the first request arrives. Rules frozen after the pilot starts make a disappointing result hard to diagnose.</p>
+<p><strong>Step 2 — Assign a pilot owner and an escalation path.</strong> One coordinator reviews every action the system takes, corrects errors, and can stop it. Name the second person who takes over when that coordinator is out, so unresolved requests do not sit until the weekly review.</p>
+<p><strong>Step 3 — Run a daily correction log.</strong> For each request, record what the system did, what a staff member had to fix, and what it missed. Separate fixes caused by the tool from fixes caused by information missing from the request, including information the tenant never supplied; the first is a tool problem, while the second may point to the intake process or another upstream source.</p>
+<p><strong>Step 4 — Review weekly with a short agenda.</strong> Walk the correction log, count the requests still waiting on a person, and decide which rule to adjust for the coming week. Weekly reviews catch a drifting error rate; a single end-of-pilot check does not.</p>
+<p><strong>Step 5 — Apply a go/no-go test at the end.</strong> Go when staff hours on the scoped work and the number of unresolved requests both decline or remain stable, the correction rate on handled requests does not rise, the request count stays comparable, and every exception was routed to a person who logged a decision. If staff hours fall only because requests stall, treat that as no-go and check where the queue is forming.</p>
+<p><strong>Step 6 — Expand one step at a time.</strong> Add a single task, such as notice preparation, only after a clean review period. Stop or revert if corrections climb or the approval record becomes incomplete.</p>
+<p>Acel Cortex’s <a href="https://www.acelcortex.ai/pricing">Growth plan details and pricing</a> fit companies starting with maintenance and accounts payable.</p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="wordmark">acel<span>·</span>cortex</span>
+    <span>Acel Cortex Solutions · acelcortex.ai<a href="/blog">Blog</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span>
+  </div>
+</footer>
+
+<dialog id="book-dialog" aria-labelledby="dlg-title">
+  <div class="dlg-head"><h2 id="dlg-title">Book a 30-minute call with Ping</h2><button type="button" aria-label="Close" data-close>&times;</button></div>
+  <div class="scheduler" id="cal"><p class="cal-loading">Loading calendar</p></div>
+</dialog>
+
+<script>
+  // Lightweight YouTube embed: loads the player only when clicked
+  document.querySelectorAll('.yt').forEach(el => {
+    const play = () => {
+      el.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + el.dataset.id + '?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    };
+    el.addEventListener('click', play, { once: true });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } }, { once: true });
+  });
+  // "More videos" row: arrow buttons scroll one card at a time
+  document.querySelectorAll('.vids').forEach(v => {
+    const row = v.querySelector('.vrow');
+    v.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => {
+      const card = row.querySelector('.vcard'); const step = card ? card.offsetWidth + 14 : 254;
+      row.scrollBy({ left: step * Number(b.dataset.dir), behavior: 'smooth' });
+    }));
+  });
+  // Book buttons open the scheduler in place
+  const dlg = document.getElementById('book-dialog');
+  if (dlg && typeof dlg.showModal === 'function') {
+    const CAL = 'https://calendly.com/ping-acelcortex/30min?hide_gdpr_banner=1&background_color=fbfaf7&text_color=141414&primary_color=10846c';
+    let loaded = false;
+    const loadCal = () => {
+      if (loaded) return; loaded = true;
+      const sc = document.createElement('script');
+      sc.src = 'https://assets.calendly.com/assets/external/widget.js';
+      sc.onload = () => Calendly.initInlineWidget({ url: CAL, parentElement: document.getElementById('cal') });
+      document.head.appendChild(sc);
+    };
+    document.querySelectorAll('.js-book').forEach(a => a.addEventListener('click', e => { e.preventDefault(); dlg.showModal(); loadCal(); }));
+    dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  }
+</script>
+</body>
+</html>

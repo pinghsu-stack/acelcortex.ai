@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<meta property="og:site_name" content="Acel Cortex Solutions">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F2EC;--paper-2:#EEEAE2;--paper-3:#FBFAF7;--ink:#141414;--ink-soft:#2B2721;--green:#10846C;--green-soft:#4FB89C;--tint:#DCEDE7;--muted:#6B655B;--rule:#E3DED4;--sans:'Space Grotesk',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--mono:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule)}
+.top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between}
+.lockup{display:flex;align-items:center;gap:10px;text-decoration:none}
+.lockup svg{width:28px;height:28px}
+.wordmark{font-weight:500;font-size:20px;letter-spacing:-.04em}
+.wordmark span{color:var(--green)}
+.nav{display:flex;align-items:center;gap:22px}
+.nav .lnk{text-decoration:none;font-size:15px;color:var(--ink-soft)}
+.nav .lnk:hover{color:var(--green)}
+.btn{display:inline-block;text-decoration:none;cursor:pointer;border:0;background:var(--ink);color:var(--paper);font-weight:500;font-size:16px;padding:15px 28px;border-radius:999px;transition:opacity 150ms var(--ease)}
+.btn:hover{opacity:.88}
+.btn-sm{font-size:14px;padding:10px 18px}
+@media(max-width:720px){.nav .lnk{display:none}}
+.draft-bar{background:#B7832A;color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-align:center;padding:8px}
+article{max-width:720px;margin:0 auto;padding:48px 24px 40px}
+.crumb{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.crumb:hover{color:var(--green)}
+h1{font-weight:600;font-size:clamp(30px,4.4vw,44px);letter-spacing:-.035em;line-height:1.1;margin:14px 0 18px}
+.byline{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);margin-bottom:28px}
+.byline img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid var(--rule)}
+.byline b{color:var(--ink);font-weight:500}
+.answer{background:var(--paper-3);border:1px solid var(--rule);border-left:3px solid var(--green);border-radius:10px;padding:18px 22px;margin:0 0 28px}
+.answer .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+.answer p{font-size:17px;line-height:1.6;color:var(--ink-soft)}
+.yt{position:relative;aspect-ratio:16/9;background:var(--ink);border-radius:12px;overflow:hidden;margin:0 0 10px;cursor:pointer}
+.yt img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.yt button{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;border:0;background:var(--green);cursor:pointer;display:grid;place-items:center}
+.yt button svg{width:28px;height:28px;margin-left:4px}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-cap{font-size:14px;color:var(--muted);margin-bottom:36px}
+.yt-cap a{color:var(--green)}
+.body h2{font-size:28px;font-weight:600;letter-spacing:-.025em;line-height:1.2;margin:44px 0 14px}
+.body h3{font-size:21px;font-weight:600;letter-spacing:-.015em;line-height:1.3;margin:30px 0 10px}
+.body p{margin:0 0 18px;color:var(--ink-soft)}
+.body ul,.body ol{margin:0 0 20px 24px;color:var(--ink-soft)}
+.body li{margin:0 0 8px}
+.body blockquote{border-left:3px solid var(--green);padding:4px 0 4px 18px;margin:0 0 20px;font-size:20px;line-height:1.5;color:var(--ink)}
+.body a{color:var(--green)}
+.body figure{margin:28px 0}
+.body figure img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--rule)}
+.body figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.body .tbl{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px;display:block;overflow-x:auto}
+.body .tbl th,.body .tbl td{border:1px solid var(--rule);padding:10px 12px;text-align:left;vertical-align:top}
+.body .tbl th{background:rgba(0,0,0,.04);font-weight:600}
+.body strong{color:var(--ink);font-weight:600}
+.faq{margin-top:48px;border-top:1px solid var(--rule);padding-top:8px}
+.faq h2{font-size:28px;font-weight:600;letter-spacing:-.025em;margin:28px 0 8px}
+.faq details{border-bottom:1px solid var(--rule);padding:16px 0}
+.faq summary{cursor:pointer;font-size:18px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--green);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:10px 0 0;color:var(--ink-soft)}
+.cta{margin:48px 0 0;background:var(--ink);color:var(--paper);border-radius:14px;padding:32px 28px}
+.cta h2{font-size:26px;font-weight:600;letter-spacing:-.025em;line-height:1.2;margin:0 0 10px}
+.cta p{color:#CFC8BC;margin:0 0 20px;font-size:17px}
+.cta .btn{background:var(--green);color:#fff}
+.cta small{display:block;margin-top:16px;font-size:14px;color:#A39C90}
+.cta small a{color:var(--green-soft)}
+.related{margin-top:40px}
+.related .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.related a{display:block;padding:12px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-weight:500}
+.related a:hover{color:var(--green)}
+.vids{margin-top:44px}
+.vids-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.vids-head h2{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.vids-head a{font-size:14px;color:var(--green);text-decoration:none;white-space:nowrap}
+.vids-nav{display:flex;gap:8px}
+.vids-nav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--rule);background:var(--paper-3);cursor:pointer;font-size:18px;color:var(--ink)}
+.vids-nav button:hover{border-color:var(--green);color:var(--green)}
+.vrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:10px;scrollbar-width:thin}
+.vcard{flex:0 0 240px;scroll-snap-align:start;text-decoration:none;color:var(--ink)}
+.vcard .th{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--ink)}
+.vcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s var(--ease)}
+.vcard:hover img{transform:scale(1.04)}
+.vcard .th span{position:absolute;right:8px;bottom:8px;background:rgba(20,20,20,.8);color:#fff;font-size:11px;font-family:var(--mono);letter-spacing:.08em;padding:3px 7px;border-radius:4px}
+.vcard b{display:block;font-size:15px;font-weight:500;line-height:1.35;margin-top:8px}
+.vcard:hover b{color:var(--green)}
+@media(max-width:600px){.vcard{flex-basis:72%}.vids-nav{display:none}}
+footer{background:var(--ink);color:#A39C90;padding:36px 0;font-size:14px;margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer .wordmark{color:var(--paper);font-size:18px}
+footer .wordmark span{color:var(--green-soft)}
+footer a{color:inherit;text-decoration:none;margin-left:18px}
+footer a:hover{text-decoration:underline}
+dialog{border:0;padding:0;margin:auto;width:min(760px,calc(100% - 24px));max-height:calc(100svh - 24px);background:var(--paper-3);color:var(--ink);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.18)}
+dialog::backdrop{background:rgba(20,20,20,.55)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--rule)}
+.dlg-head h2{font-size:20px;font-weight:600;letter-spacing:-.025em}
+.dlg-head button{background:none;border:0;font-size:28px;cursor:pointer;color:var(--muted)}
+.scheduler{position:relative;height:calc(100svh - 100px);max-height:700px}
+.cal-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:15px}
+.scheduler iframe{position:relative;z-index:1}
+</style>
+
+<title>Buildium AI: Features, Costs, and a 30-Day Setup Plan | Acel Cortex</title>
+<meta name="description" content="Buildium AI features, pricing, and a practical 30-day pilot plan for property managers, including approval controls and exception handling.">
+<link rel="canonical" href="https://acelcortex.ai/blog/buildium-ai-features-costs-and-a-30-day-setup-plan.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Buildium AI: Features, Costs, and a 30-Day Setup Plan">
+<meta property="og:url" content="https://acelcortex.ai/blog/buildium-ai-features-costs-and-a-30-day-setup-plan.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Buildium AI: Features, Costs, and a 30-Day Setup Plan","datePublished":"2026-12-31T14:30:41Z","description":"Buildium AI features, pricing, and a practical 30-day pilot plan for property managers, including approval controls and exception handling.","mainEntityOfPage":"https://acelcortex.ai/blog/buildium-ai-features-costs-and-a-30-day-setup-plan.html","publisher":{"@type":"Organization","name":"Acel Cortex"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="lockup" href="/" aria-label="Acel Cortex home"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="32" fill="none" stroke="#141414" stroke-width="3"/><circle cx="40" cy="40" r="18" fill="none" stroke="#141414" stroke-width="2.5" opacity="0.3"/><circle cx="40" cy="40" r="6" fill="#141414"/><circle cx="66.2" cy="21.6" r="8" fill="#10846C"/></svg><span class="wordmark">acel<span>·</span>cortex</span></a>
+    <nav class="nav">
+      <a class="lnk" href="/maintenance">How it works</a>
+      <a class="lnk" href="/pricing">Pricing</a>
+      <a class="lnk" href="/blog">Blog</a>
+      <a class="lnk" href="/faq">FAQ</a>
+      <a class="btn btn-sm js-book" href="https://calendly.com/ping-acelcortex/30min">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article class="buzzybeacon-article">
+<h1>Buildium AI: Features, Costs, and a 30-Day Setup Plan</h1>
+<p><time datetime="2026-12-31">31 December 2026</time></p>
+<p>Buildium AI is called Lumina AI, a set of tools that helps your team use Buildium and handle routine property management work, according to <a href="https://buildcortex.dev/guides/does-buildium-have-ai">Cortex</a>. It’s not a single assistant that can take on any task you give it.</p>
+<p>What matters is where the tools fit into your workday. A feature that helps you draft a reply solves a different problem from a workflow that moves a maintenance request from intake to assignment. That difference shapes what you need to buy, what staff still need to review, and what’s worth testing first.</p>
+<h2>What does Buildium AI include?</h2>
+<p>Lumina AI includes a help assistant, drafting tools, invoice scanning, summaries, and five workflow agents for leasing, maintenance, accounting, resident experience, and business operations, according to <a href="https://buildcortex.dev/guides/does-buildium-have-ai">Cortex</a>. The drafting tools give you a starting point for a message, invoice scanning pulls information from a document, and summaries give you a shorter version of a record. The workflow agents are organized around areas of work rather than individual documents.</p>
+<p>The help assistant explains how to use Buildium but does not report on your portfolio, according to <a href="https://buildcortex.dev/guides/does-buildium-have-ai">Cortex</a>. It can help you find your way around the software, but it won’t tell you which properties need attention or where operating costs are rising.</p>
+<p>Maintenance intake shows what workflow automation can do. AI triage can categorize and prioritize work orders based on urgency, potential cost increases, tenant safety, and available resources, then route them using factors such as skill, location, availability, and past performance, according to <a href="https://www.theaiconsultingnetwork.com/blog/ai-maintenance-request-triage-property-managers">The AI Consulting Network</a>. That cuts down on the sorting your staff have to do before a request reaches the right person.</p>
+<p>AI triage can also classify transcribed phone requests and requests that staff enter after an in-person conversation, according to <a href="https://www.theaiconsultingnetwork.com/blog/ai-maintenance-request-triage-property-managers">The AI Consulting Network</a>. You get a common intake process without requiring residents to switch how they contact you.</p>
+<h2>How much does Buildium AI cost?</h2>
+<p>What you pay for Buildium AI depends on your plan and, if you buy the AI Workforce as an add-on, how many units you manage. Premium includes all current Lumina AI features and starts at $420 per month, while Essential and Growth offer the AI Workforce as a paid add-on priced by plan and unit count rather than at a published fixed rate, according to <a href="https://buildcortex.dev/guides/does-buildium-have-ai">Cortex</a>.</p>
+<p>The Premium starting price is for the whole plan, not a standalone price for AI. If you’re on Essential or Growth, the relevant cost is your existing subscription plus the add-on price for your account. What makes either option worthwhile is the work it covers: pulling information from an invoice isn’t the same as getting that invoice through approval and posting.</p>
+<h2>Where does Buildium AI need staff review?</h2>
+<p>Keep staff in charge when Buildium AI helps with decisions that affect money, compliance, safety, or residents. Payments, legal notices, tax, compliance, sensitive resident communications, accounting entries, vendor decisions, and final approvals remain with people even when AI prepares the information, according to <a href="https://www.bcsolut.com/resources/property-management-workflow-automation">BC Solutions</a>. An invoice scan can save typing, but it doesn’t establish that the charge should be paid.</p>
+<p>Legal notices, screening decisions, pricing, and safety decisions require approved data, applicable local rules, and human review, according to <a href="https://coursiv.io/blog/ai-for-property-managers">Coursiv</a>. A notice can read well and still contain the wrong date, fee, or policy reference. The person approving it needs to verify the details before it goes out.</p>
+<p>A clear review process specifies who authorizes access, what data the tool can see or change, where staff review its output and record exceptions, and how completed work returns to the usual workflow, according to <a href="https://www.bcsolut.com/resources/property-management-workflow-automation">BC Solutions</a>. A draft belongs in the queue where your team already handles the work, with an owner responsible for acting on it. When the tool runs into an unclear case, staff need to be able to see what happened and take over.</p>
+<h2>How do you test Buildium AI in 30 days?</h2>
+<p>Use a 30-day pilot to test Buildium AI on one workflow you can measure. Start by mapping how the work moves through your team today, set boundaries for the tool, and test both routine and unusual cases with the people who do the work, following the approach from <a href="https://www.bcsolut.com/resources/property-management-workflow-automation">BC Solutions</a>. Testing a single process makes it easier to tell where the tool saves effort and where it shifts work to someone else.</p>
+<p>For maintenance intake, success means getting requests to the right person with less manual sorting and no loss of reliability. Intake and routing times tell you whether work is moving faster; missed requests, duplicates, and staff corrections tell you whether the time savings come at a cost. A faster average doesn’t make up for an urgent request that gets stuck.</p>
+<p>Train staff to review outputs, handle exceptions, escalate unclear results, and track whether the team is using the workflow, as <a href="https://www.bcsolut.com/resources/property-management-workflow-automation">BC Solutions</a> recommends. Incomplete requests are useful test cases because they show what happens when the tool lacks information your staff would normally ask for. At the end of the pilot, expand the workflow if it saves time without introducing errors you can’t manage; otherwise, revise it, pause it, or try a different workflow.</p>
+<h2>Can Buildium AI connect to the rest of your workflow?</h2>
+<p>Buildium supports API integrations that let an AI tool handle maintenance triage within your existing workflow, according to <a href="https://www.theaiconsultingnetwork.com/blog/ai-maintenance-request-triage-property-managers">The AI Consulting Network</a>.</p>
+<p>If those handoffs are where your team loses time, the next step is to see which ones the integration can take off your team’s desk. Use the <a href="https://www.acelcortex.ai/pricing">Growth plan details</a> to book a 30-minute call with an operator.</p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="wordmark">acel<span>·</span>cortex</span>
+    <span>Acel Cortex Solutions · acelcortex.ai<a href="/blog">Blog</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span>
+  </div>
+</footer>
+
+<dialog id="book-dialog" aria-labelledby="dlg-title">
+  <div class="dlg-head"><h2 id="dlg-title">Book a 30-minute call with Ping</h2><button type="button" aria-label="Close" data-close>&times;</button></div>
+  <div class="scheduler" id="cal"><p class="cal-loading">Loading calendar</p></div>
+</dialog>
+
+<script>
+  // Lightweight YouTube embed: loads the player only when clicked
+  document.querySelectorAll('.yt').forEach(el => {
+    const play = () => {
+      el.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + el.dataset.id + '?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    };
+    el.addEventListener('click', play, { once: true });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } }, { once: true });
+  });
+  // "More videos" row: arrow buttons scroll one card at a time
+  document.querySelectorAll('.vids').forEach(v => {
+    const row = v.querySelector('.vrow');
+    v.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => {
+      const card = row.querySelector('.vcard'); const step = card ? card.offsetWidth + 14 : 254;
+      row.scrollBy({ left: step * Number(b.dataset.dir), behavior: 'smooth' });
+    }));
+  });
+  // Book buttons open the scheduler in place
+  const dlg = document.getElementById('book-dialog');
+  if (dlg && typeof dlg.showModal === 'function') {
+    const CAL = 'https://calendly.com/ping-acelcortex/30min?hide_gdpr_banner=1&background_color=fbfaf7&text_color=141414&primary_color=10846c';
+    let loaded = false;
+    const loadCal = () => {
+      if (loaded) return; loaded = true;
+      const sc = document.createElement('script');
+      sc.src = 'https://assets.calendly.com/assets/external/widget.js';
+      sc.onload = () => Calendly.initInlineWidget({ url: CAL, parentElement: document.getElementById('cal') });
+      document.head.appendChild(sc);
+    };
+    document.querySelectorAll('.js-book').forEach(a => a.addEventListener('click', e => { e.preventDefault(); dlg.showModal(); loadCal(); }));
+    dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  }
+</script>
+</body>
+</html>
